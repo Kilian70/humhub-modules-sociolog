@@ -54,7 +54,8 @@ class InfoPageLayoutCest
         $this->scrollToClickable($I, '#sociolog-info-board .ProseMirror');
         $I->click('#sociolog-info-board .ProseMirror');
         $I->pressKey('#sociolog-info-board .ProseMirror', 'Board text with an image and https://example.org/infoboard ');
-        $I->executeJS('window.sociologUploadResult=null; jQuery("#sociolog-info-board-file-upload").on("fileuploaddone.sociologTest fileuploadfail.sociologTest",function(e,d){window.sociologUploadResult={status:d.jqXHR ? d.jqXHR.status : 0,result:d.result || (d.jqXHR ? d.jqXHR.responseText : null)};});');
+        // HumHub keeps uploadEnd across transports; Develop no longer emits the old jQuery-plugin done event.
+        $I->executeJS('window.sociologUploadResult=null; jQuery("#sociolog-info-board-file-upload").on("uploadEnd.sociologTest fileuploadfail.sociologTest",function(e,d){window.sociologUploadResult={status:d.jqXHR ? d.jqXHR.status : 0,result:d.result || (d.jqXHR ? d.jqXHR.responseText : null)};});');
         // Follow the editor's insert menu so its upload handler inserts the returned file.
         $I->click('#sociolog-info-board .ProseMirror-menu-insert-dropdown');
         $I->waitForElementVisible('#sociolog-info-board .ProseMirror-menu-uploadFile', 5);
