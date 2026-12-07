@@ -245,3 +245,11 @@ Commits, Pushes und PRs sind ausdrücklich freigegeben; Merge, Release und Deplo
 Auf Nutzerauftrag den festgelegten 1.19.4-Test auf die offizielle Version 1.19.5 umgestellt: Commit `0755114f85c598fec6c416bb90471fc57b5ca939`, PHP 8.2, 8.3 und 8.4 unverändert. Tag über die offizielle GitHub-API geprüft. Stable und Develop bleiben separate Testziele. Keine neuen HumHub-APIs, keine Modulversion-/Mindestversion-/Datenbankänderung und keine lokale MAMP-Aktualisierung.
 
 Die zentrale Statusübersicht liest die Ergebnisse automatisch; dort ist keine Versionsanpassung nötig. Der bekannte Develop-Upload-Timeout aus Lauf 47743446685 ist unabhängig von diesem Versionswechsel und wird durch diese Änderung nicht als behoben ausgegeben. GitHub-Lauf und tatsächliche Testergebnisse werden in der PR dokumentiert.
+
+## Develop-Upload-Test korrigiert – 07.12.2026
+
+Befund aus Lauf 47743446685: Bild-Upload und Abruf HTTP 200, Bild bereits im Editor. Der Test wartet trotzdem auf fileuploaddone, das Develop nach Ersatz des jQuery-Upload-Transports nicht mehr auslöst. Auf das native HumHub-Ereignis uploadEnd umgestellt; legacy fileuploadfail bleibt zur Fehlerdiagnose erhalten. HTTP-200-, Dateifehler-, Bild-, Speicher- und Wechselprüfungen unverändert.
+
+API-Abgleich: HumHub v1.19.5 und Develop b251bcef64904961180df2bb43aba16536621b7d, humhub.file.js (Upload.done/fire uploadEnd) und resources/js/humhub/humhub.ui.widget.js (fire leitet zum DOM weiter). Kein Anwendungscode, keine Version, keine Migration geändert. Gemeinsame MAMP-Regeln und Anleitungen gelesen; nur nach Bytevergleich identischen vorhandenen Browser-Test in 1.19 aktualisiert. Zentraler Runner und vorhandene isolierte Datenbank; keine neue Testinstallation. Ergebnisse im PR.
+
+Gegencheck: DOM-Listener auf uploadEnd reicht unter Stable nicht, da Blueimp das Input nach Auswahl klont/ersetzt (Core Upload.finish selektiert es neu). Listener direkt am nativen Upload-Widget registriert, entsprechend dem Prosemirror-Upload-Service. Er bleibt unabhängig von DOM-Ersetzung und Transport; bestehende fachliche Assertions unverändert.

@@ -54,7 +54,20 @@ class InfoPageLayoutCest
         $this->scrollToClickable($I, '#sociolog-info-board .ProseMirror');
         $I->click('#sociolog-info-board .ProseMirror');
         $I->pressKey('#sociolog-info-board .ProseMirror', 'Board text with an image and https://example.org/infoboard ');
-        $I->executeJS('window.sociologUploadResult=null; jQuery("#sociolog-info-board-file-upload").on("fileuploaddone.sociologTest fileuploadfail.sociologTest",function(e,d){window.sociologUploadResult={status:d.jqXHR ? d.jqXHR.status : 0,result:d.result || (d.jqXHR ? d.jqXHR.responseText : null)};});');
+        // Listen on the widget: Stable replaces the input, Develop replaces the transport.
+        $I->executeJS(<<<'JS'
+window.sociologUploadResult = null;
+var input = jQuery('#sociolog-info-board-file-upload');
+var capture = function (e, data) {
+    window.sociologUploadResult = {
+        status: data.jqXHR ? data.jqXHR.status : 0,
+        result: data.result || (data.jqXHR ? data.jqXHR.responseText : null)
+    };
+};
+humhub.require('ui.widget.Widget').instance(input).on('uploadEnd.sociologTest', capture);
+input.on('fileuploadfail.sociologTest', capture);
+JS
+        );
         // Follow the editor's insert menu so its upload handler inserts the returned file.
         $I->click('#sociolog-info-board .ProseMirror-menu-insert-dropdown');
         $I->waitForElementVisible('#sociolog-info-board .ProseMirror-menu-uploadFile', 5);
