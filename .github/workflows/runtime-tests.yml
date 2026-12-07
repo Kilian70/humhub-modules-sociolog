@@ -19,13 +19,13 @@ jobs:
     with:
       module-id: sociolog
 
-  release-1194:
-    name: HumHub 1.19.4
+  release-1195:
+    name: HumHub 1.19.5
     uses: ./.github/workflows/codeception-base.yml
     with:
       module-id: sociolog
-      # Official v1.19.4 release commit; keep Stable and Develop separate.
-      humhub-branch: b8881d5ea7ee27384a33adeaa23100c73472c4ce
+      # Official v1.19.5 release commit; keep Stable and Develop separate.
+      humhub-branch: 0755114f85c598fec6c416bb90471fc57b5ca939
       php: '["8.2", "8.3", "8.4"]'
 
   develop:
