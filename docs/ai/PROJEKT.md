@@ -239,3 +239,9 @@ Auf Nutzerauftrag wird die vorhandene GitHub-Prüfung um HumHub 1.19.4 am offizi
 Quellen am 16.11.2026 geprüft: offizieller Tag v1.19.4 und Core-Konfiguration (Version 1.19.4), CLAUDE.md und docs/develop/module-migrate-1.19.md am obigen Commit. Keine neue HumHub-API eingeführt. Für Reservation bleibt Calendar 1.9.5 (`9d2a8b5da62e34a4ca2495edc6b1f6eb40e4a904`), für Messenger-Lesebestätigung das Originalmodul 3.4.6 (`f1f6af8e2fa19d40d21eace55091122269670552`) unverändert; beide Manifeste erlauben HumHub ab 1.19.
 
 Commits, Pushes und PRs sind ausdrücklich freigegeben; Merge, Release und Deployment sind nicht Teil dieses Auftrags. Ausführung in kurzlebigen GitHub-Umgebungen mit synthetischen Daten. Keine produktive oder lokale MAMP-Installation angefasst. Die tatsächlich abgeschlossenen Tests und Grenzen werden in der PR-Beschreibung mit Run-Links dokumentiert; ein Syntaxcheck allein ist kein Kompatibilitätsnachweis.
+
+## Explizite HumHub-1.19.5-Prüfung – 07.12.2026
+
+Auf Nutzerauftrag den festgelegten 1.19.4-Test auf die offizielle Version 1.19.5 umgestellt: Commit `0755114f85c598fec6c416bb90471fc57b5ca939`, PHP 8.2, 8.3 und 8.4 unverändert. Tag über die offizielle GitHub-API geprüft. Stable und Develop bleiben separate Testziele. Keine neuen HumHub-APIs, keine Modulversion-/Mindestversion-/Datenbankänderung und keine lokale MAMP-Aktualisierung.
+
+Die zentrale Statusübersicht liest die Ergebnisse automatisch; dort ist keine Versionsanpassung nötig. Der bekannte Develop-Upload-Timeout aus Lauf 47743446685 ist unabhängig von diesem Versionswechsel und wird durch diese Änderung nicht als behoben ausgegeben. GitHub-Lauf und tatsächliche Testergebnisse werden in der PR dokumentiert.
