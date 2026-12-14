@@ -253,3 +253,9 @@ Befund aus Lauf 47743446685: Bild-Upload und Abruf HTTP 200, Bild bereits im Edi
 API-Abgleich: HumHub v1.19.5 und Develop b251bcef64904961180df2bb43aba16536621b7d, humhub.file.js (Upload.done/fire uploadEnd) und resources/js/humhub/humhub.ui.widget.js (fire leitet zum DOM weiter). Kein Anwendungscode, keine Version, keine Migration geändert. Gemeinsame MAMP-Regeln und Anleitungen gelesen; nur nach Bytevergleich identischen vorhandenen Browser-Test in 1.19 aktualisiert. Zentraler Runner und vorhandene isolierte Datenbank; keine neue Testinstallation. Ergebnisse im PR.
 
 Gegencheck: DOM-Listener auf uploadEnd reicht unter Stable nicht, da Blueimp das Input nach Auswahl klont/ersetzt (Core Upload.finish selektiert es neu). Listener direkt am nativen Upload-Widget registriert, entsprechend dem Prosemirror-Upload-Service. Er bleibt unabhängig von DOM-Ersetzung und Transport; bestehende fachliche Assertions unverändert.
+
+## Develop-Bildbeschreibungsdialog – 14.12.2026
+
+Lauf 49207043841 scheitert nach erfolgreichem Upload beim Speichern: Develop rendert den Bildbeschreibungsdialog als image-alt-text-modal statt des bisherigen data-vue-component="ImageAltTextModal". Der Test überspringt deshalb den offenen Dialog und wartet auf einen verdeckten Speichern-Knopf. Fehler-HTML zeigt den neuen Wrapper, das Feld imagealttext-alt, den offenen Modal und das eingefügte Bild.
+
+Der bestehende Browserfall erkennt jetzt beide Wrapper, füllt die Bildbeschreibung aus und schließt den Dialog über dessen native Speichern-Aktion. Upload-Widget-Ereignis und sämtliche HTTP-/Dateifehler-/Speicher-/Layoutwechselprüfungen bleiben bestehen. Keine Anwendungs-, Versions- oder Datenbankänderung. Gemeinsame MAMP-Regeln/Anleitungen gelesen, vorhandenen Browserfall vor Übernahme auf Bytegleichheit geprüft; nur Testdatei übernommen, kein Core-/Instanz-Upgrade. Ergebnisse folgen im PR.
