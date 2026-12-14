@@ -78,8 +78,8 @@ JS
         Assert::assertSame(200, $upload['status'], json_encode($upload));
         Assert::assertEmpty($upload['result']['files'][0]['error'] ?? null, json_encode($upload));
         $I->waitForJS('return !!document.querySelector("#sociolog-info-board .ProseMirror img");', 20);
-        // Newer cores ask for alternative text after inserting an uploaded image.
-        if ($I->grabMultiple('[data-vue-component="ImageAltTextModal"]')) {
+        // Support both the legacy Vue mount and the current custom-element image dialog.
+        if ($I->grabMultiple('image-alt-text-modal, [data-vue-component="ImageAltTextModal"]')) {
             $I->waitForElementVisible('#imagealttext-alt', 10);
             $I->fillField('#imagealttext-alt', 'Teal image used to verify retained uploads');
             $I->click('.modal.show .modal-footer .btn-primary');
