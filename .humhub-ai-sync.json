@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_commit": "66ad0f4f0582500f9da785080c900864d4aa047a",
+  "source_commit": "353b67e65ad5b8ff1f69e4a91d66463baf51150d",
   "synced_on": "2026-12-24",
   "managed_hook_hash": "de1fec0d027355fd9c7ee033617278602d8f7c630b2ed52cdf23e870dffe5426",
   "files": {
@@ -57,7 +57,7 @@
       "local_hash": "cf66c78e44bc005ce9ddf006052e5ab6aff619f8d4191ce896363d3197382190"
     },
     ".github/workflows/humhub-ai.yml": {
-      "source_hash": "2ac5dc84587cbe90610acba630a4559ec0de2becff71813ccc8f66ba47e52676",
+      "source_hash": "a2e8c79d0bfa3efbf714247f10e9efc0ae56eb953e87ed84303f7a80060d1cb3",
       "local_hash": "a2e8c79d0bfa3efbf714247f10e9efc0ae56eb953e87ed84303f7a80060d1cb3"
     },
     ".github/workflows/humhub-updates.yml": {
