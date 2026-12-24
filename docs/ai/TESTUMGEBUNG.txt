@@ -1,0 +1,89 @@
+GEMEINSAME TESTREGELN FÜR HUMHUB-MODULPROJEKTE
+Pflegeumfang: HumHub 1.19 und höher; aktuelles Ziel 1.19.6. Diese Datei enthält keine rechnerabhängigen Zugangsdaten.
+
+GELTUNG UND LOKALER ORDNER
+Verwende die bereits vorhandene gemeinsame Testumgebung des aktuellen Rechners.
+Der Testordner steht in HUMHUB_TEST_LAB; ohne diese Variable ist der Standard:
+~/Desktop/HumHub Module/mamp/GPT Zuhause
+Alle unten genannten Pfade sind relativ zu diesem lokal ermittelten Ordner.
+Lies auch ANLEITUNG.txt, CODECEPTION-ANLEITUNG.txt und BROWSER-TESTS-ANLEITUNG.txt.
+Lokale Zugangsdaten ausschließlich aus ZUGANG.txt beziehen. Nicht in globale
+Anweisungen, Git-Repositories oder ein Regel-Synchronisationspaket kopieren.
+
+GEMEINSAME INSTANZEN
+Archivbestand, nicht mehr gepflegt: http://localhost:8888/humhub-1.18/
+1.19: http://localhost:8888/humhub-1.19/
+Übersicht: http://localhost:8888/humhub-tests/
+Installierten Versionsstand jeweils prüfen. Aktives Ziel: HumHub 1.19.6;
+PHP 8.3.30; MySQL 8.0.44. Ein Zielprofil führt kein Kernupgrade aus.
+localhost bezieht sich immer auf den aktuellen Rechner.
+Keine zusätzlichen HumHub-Installationen oder eigenen Dienste je Modul anlegen.
+
+CODE UND MANUELLE TESTS
+Im jeweiligen Modulprojekt entwickeln. Vor Übernahme den installierten Modulstand
+prüfen und gemeinsame Änderungen koordinieren. Vor größeren Änderungen sichern:
+python3 tools/lab.py backup
+Neue Module lassen sich mit python3 tools/lab.py deploy '/absoluter/Modulpfad'
+übernehmen; vorhandene Module werden damit nicht überschrieben. Ziel bei Bedarf
+mit --version 1.19 wählen; 1.18 und both sind keine aktiven Ziele. Mindestversion beachten.
+
+AUTOMATISIERTE TESTS
+Regulärer Teststand ist HumHub 1.19, Zielpatch 1.19.6. HumHub 1.18 wird
+nicht mehr gepflegt oder getestet, auch nicht für frühere Kompatibilitätszusagen.
+Vorhandene 1.18-Daten, Modulstände und Sicherungen bleiben erhalten.
+HumHub 1.20 erst nach Prüfung einer offiziellen Beta als zusätzlichen Teststand
+vorbereiten; keinen Entwicklungsbranch als veröffentlichte Beta behandeln.
+Während der 1.20-Beta bleibt 1.19 die Hauptumgebung und 1.18 erhalten. Sobald
+1.20 stabil veröffentlicht ist, Anforderungen und Modulkompatibilität prüfen,
+die gemeinsame Instanz gesichert einrichten und Tests ausführen. Erst nach
+erfolgreicher Prüfung wird 1.20 zur Hauptumgebung und 1.19 zum Kompatibilitätsziel.
+1.18 ist nur Archivbestand. Eine spätere Entfernung oder Datenmigration separat
+abstimmen; keine Hintergrundjobs oder Deployments mehr dafür ausführen. Versionsprofil, Runner und
+Anleitungen koordiniert auf beiden Rechnern anpassen. Kein automatisches Upgrade.
+Ausschließlich den vorhandenen zentralen Runner benutzen. Keine Testbibliotheken
+in den gemeinsamen HumHub-Webinstanzen nachinstallieren.
+Nach Übernahme geänderten Modulcodes die Testkopien aktualisieren:
+python3 tools/codeception-lab.py prepare --version 1.19
+Prepare ersetzt die wegwerfbaren Testkopien und leert nur deren automatische
+Testdatenbanken. Nicht in den Testkopien entwickeln und keine manuellen Daten
+dort aufbewahren. Nur die vom Modul unterstützten Versionen auswählen.
+
+Grundprüfung:
+python3 tools/codeception-lab.py smoke --version 1.19
+Browser-/JavaScript-Grundprüfung:
+python3 tools/codeception-lab.py browser-smoke --version 1.19
+Modulspezifisch, MODUL-ID ersetzen:
+python3 tools/codeception-lab.py run --version 1.19 --module MODUL-ID --suite unit
+python3 tools/codeception-lab.py run --version 1.19 --module MODUL-ID --suite functional
+python3 tools/codeception-lab.py run --version 1.19 --module MODUL-ID --suite acceptance
+Auch api ist unterstützt. --test TESTDATEI oder TESTDATEI:TESTMETHODE begrenzt
+den Lauf. Aktive Auswahl: --version 1.19; kein 1.18- oder both-Sammellauf.
+Die jeweilige Suite muss vorhanden sein; die Grundprüfung ersetzt keine
+fachlichen Modul-Tests. Bei Änderungen die passenden Tests wählen und nicht
+ungefragt alle Module oder sämtliche Suiten wiederholt ausführen.
+
+DATEN UND DIENSTE
+Manuelle Testdaten: humhub_shared_118 und humhub_shared_119.
+Automatische Testdaten: humhub_auto_118 und humhub_auto_119.
+Automatische Dateikopien: test-lab/work/humhub-1.18 bzw. humhub-1.19.
+Automatisierte Tests niemals direkt gegen die manuellen Instanzen ausführen.
+Firefox nutzt ein frisches temporäres Testprofil. Der Runner startet und stoppt
+Selenium und lokale Test-Webserver automatisch; sein Dateilock verhindert
+parallele Läufe. Test-E-Mails bleiben lokal. Hintergrundaufgaben manueller
+Instanzen bei Bedarf mit python3 tools/lab.py jobs ausführen.
+LDAP und andere externe Dienste sind nicht automatisch bereitgestellt.
+Lokale HTTP-Browsertests ersetzen keinen Produktions-HTTPS/CSP-Test.
+
+ERGEBNISSE UND ZWEITER RECHNER
+Ergebnisse und Screenshots: jeweilige Testkopie unter tests/codeception/_output/.
+Dienstprotokolle: test-lab/reports/. Bestanden, fehlgeschlagen und nicht
+geprüft klar unterscheiden; keine pauschale Kompatibilität behaupten.
+
+Mac und Laptop sollen dieselben Regeln, Werkzeuge und Versionsziele verwenden.
+Die jeweiligen Datenbanken, Passwörter und laufenden Dienste bleiben lokal.
+Ein übertragener Regeltext gleicht noch keine Installation ab. Vor Angleichung
+den tatsächlichen Laptop-Stand prüfen. Keine Datenbank-Verzeichnisse einer
+laufenden MAMP-Installation zwischen Rechnern kopieren. Manuelle Testdaten nicht
+beim Angleich von Werkzeugen oder Regeln überschreiben.
+
+Rechnerabhängige Werkzeugpfade werden in .humhub-testlab.local.json im Testordner gepflegt. Gemeinsames Versionsprofil: test-lab/versions.json. Nach Einrichtung oder Updates status.py aus HumHub AI Dev zum Abgleich verwenden.

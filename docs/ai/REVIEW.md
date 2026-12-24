@@ -10,3 +10,7 @@ Quellen am 16.11.2026 geprüft: offizieller Tag v1.19.4 und Core-Konfiguration (
 Commits, Pushes und PRs sind ausdrücklich freigegeben; Merge, Release und Deployment sind nicht Teil dieses Auftrags. Ausführung in kurzlebigen GitHub-Umgebungen mit synthetischen Daten. Keine produktive oder lokale MAMP-Installation angefasst. Die tatsächlich abgeschlossenen Tests und Grenzen werden in der PR-Beschreibung mit Run-Links dokumentiert; ein Syntaxcheck allein ist kein Kompatibilitätsnachweis.
 
 Die bestehenden fachlichen Tests werden für die neue Zielversion unverändert ausgeführt. Keine Tests abgeschaltet und keine Modul-Mindestversion angehoben. Basiskontrollen der vorhandenen Workflows bleiben erhalten. Ergebnisse sind bis zum Abschluss der aktuellen PR-Checks ausdrücklich offen.
+
+## Regelabgleich vom 2026-12-24
+
+Gemeinsame Regeldateien und Prüfwerkzeuge mit [66ad0f4f0582500f9da785080c900864d4aa047a](https://github.com/Kilian70/humhub-ai-dev/tree/66ad0f4f0582500f9da785080c900864d4aa047a) abgeglichen. Vorhandene Projektprüfungen bleiben erhalten. Die aufgeführten bisherigen Belege behalten ihren ursprünglichen Prüfstand. Die offenen Änderungskennungen erfordern eine separate modulbezogene Prüfung.

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "source_commit": "66ad0f4f0582500f9da785080c900864d4aa047a",
+  "synced_on": "2026-12-24",
+  "managed_hook_hash": "de1fec0d027355fd9c7ee033617278602d8f7c630b2ed52cdf23e870dffe5426",
+  "files": {
+    "docs/ai/REGELN.md": {
+      "source_hash": "46de3ccc00fc836530d178b45e4a9e11328a7f7ebdfbdc00c99de5a775af32e5",
+      "local_hash": "46de3ccc00fc836530d178b45e4a9e11328a7f7ebdfbdc00c99de5a775af32e5"
+    },
+    "docs/ai/QUELLEN.md": {
+      "source_hash": "98019ce05aa1f5730495acb36304baebed1e8858b5f30a2c6885d87e68e81a8d",
+      "local_hash": "98019ce05aa1f5730495acb36304baebed1e8858b5f30a2c6885d87e68e81a8d"
+    },
+    "docs/ai/VERSIONEN.md": {
+      "source_hash": "667f96a1a21ea046ac8218ebcd7a3d76e10e92953750836eb6c4e47c28c7eb87",
+      "local_hash": "667f96a1a21ea046ac8218ebcd7a3d76e10e92953750836eb6c4e47c28c7eb87"
+    },
+    "docs/ai/PRUEFUNG.md": {
+      "source_hash": "6ea4c6e930d53aae15ed67c6460413ac7c031c657e7378a2e37947624433890e",
+      "local_hash": "6ea4c6e930d53aae15ed67c6460413ac7c031c657e7378a2e37947624433890e"
+    },
+    "docs/ai/MARKETPLACE.md": {
+      "source_hash": "5b0b0d39b9f8cc676dc856b017e98781f655c47aa72cb0c6cff31c17dc49691e",
+      "local_hash": "5b0b0d39b9f8cc676dc856b017e98781f655c47aa72cb0c6cff31c17dc49691e"
+    },
+    "docs/ai/DATENSCHUTZ.md": {
+      "source_hash": "e7eb952256d0bbaeef590db85cc95a9a4bbe65c7504ce08c0e71b8991686a1e9",
+      "local_hash": "e7eb952256d0bbaeef590db85cc95a9a4bbe65c7504ce08c0e71b8991686a1e9"
+    },
+    "docs/ai/AKTUALISIERUNG.md": {
+      "source_hash": "2b0e04544f0a440f9905219bb2918b8679314ab7935eb11b30ee0e937c0b4a2d",
+      "local_hash": "2b0e04544f0a440f9905219bb2918b8679314ab7935eb11b30ee0e937c0b4a2d"
+    },
+    "docs/ai/changes.json": {
+      "source_hash": "f36346307f14631c68a0b4176d54159ff6418fa3613dd4beef3cad7a8ede1792",
+      "local_hash": "f36346307f14631c68a0b4176d54159ff6418fa3613dd4beef3cad7a8ede1792"
+    },
+    "tools/humhub-ai/updates.py": {
+      "source_hash": "457908bc1fbf83716cec363140d8230cf029b332bc5ef05e71d8e215d495e29f",
+      "local_hash": "457908bc1fbf83716cec363140d8230cf029b332bc5ef05e71d8e215d495e29f"
+    },
+    "tools/humhub-ai/check.py": {
+      "source_hash": "ca71764bc8596e991d48b53cb2b7ef82eb22394c6f2ad3cd4c066136e0750afa",
+      "local_hash": "ca71764bc8596e991d48b53cb2b7ef82eb22394c6f2ad3cd4c066136e0750afa"
+    },
+    "tools/humhub-ai/api_check.py": {
+      "source_hash": "8dbdca855491b7dd8145e3312cbb08e782dbf53eb18c90a18c5d80c5e4dbcdd5",
+      "local_hash": "8dbdca855491b7dd8145e3312cbb08e782dbf53eb18c90a18c5d80c5e4dbcdd5"
+    },
+    "tools/humhub-ai/package.py": {
+      "source_hash": "461b66c60b498b86d0b94a9c2275acc9447f35d365f1ca79bebb9ae1e3b2127a",
+      "local_hash": "461b66c60b498b86d0b94a9c2275acc9447f35d365f1ca79bebb9ae1e3b2127a"
+    },
+    "docs/ai/TESTUMGEBUNG.txt": {
+      "source_hash": "cf66c78e44bc005ce9ddf006052e5ab6aff619f8d4191ce896363d3197382190",
+      "local_hash": "cf66c78e44bc005ce9ddf006052e5ab6aff619f8d4191ce896363d3197382190"
+    },
+    ".github/workflows/humhub-ai.yml": {
+      "source_hash": "2ac5dc84587cbe90610acba630a4559ec0de2becff71813ccc8f66ba47e52676",
+      "local_hash": "a2e8c79d0bfa3efbf714247f10e9efc0ae56eb953e87ed84303f7a80060d1cb3"
+    },
+    ".github/workflows/humhub-updates.yml": {
+      "source_hash": "aeab01345106093f420a11cdafbf3e227289e91428301a1b69546902b52dcf43",
+      "local_hash": "9599fe53151e2752e93785f300c2bf2565d915a3947935ecbeb7ab031d2b67b8"
+    },
+    "AGENTS.md": {
+      "source_hash": "56d40025926bd364a923ebe35077e4545d82e6c4c2f803b3a23a18e59724c2cc",
+      "local_hash": "56d40025926bd364a923ebe35077e4545d82e6c4c2f803b3a23a18e59724c2cc"
+    },
+    "CLAUDE.md": {
+      "source_hash": "d2420f3abada482ead71c7766d55faad98a9c2e534c61d6a4284710c11fd1524",
+      "local_hash": "d2420f3abada482ead71c7766d55faad98a9c2e534c61d6a4284710c11fd1524"
+    }
+  }
+}

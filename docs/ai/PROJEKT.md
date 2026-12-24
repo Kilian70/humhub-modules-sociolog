@@ -259,3 +259,11 @@ Gegencheck: DOM-Listener auf uploadEnd reicht unter Stable nicht, da Blueimp das
 Lauf 49207043841 scheitert nach erfolgreichem Upload beim Speichern: Develop rendert den Bildbeschreibungsdialog als image-alt-text-modal statt des bisherigen data-vue-component="ImageAltTextModal". Der Test überspringt deshalb den offenen Dialog und wartet auf einen verdeckten Speichern-Knopf. Fehler-HTML zeigt den neuen Wrapper, das Feld imagealttext-alt, den offenen Modal und das eingefügte Bild.
 
 Der bestehende Browserfall erkennt jetzt beide Wrapper, füllt die Bildbeschreibung aus und schließt den Dialog über dessen native Speichern-Aktion. Upload-Widget-Ereignis und sämtliche HTTP-/Dateifehler-/Speicher-/Layoutwechselprüfungen bleiben bestehen. Keine Anwendungs-, Versions- oder Datenbankänderung. Gemeinsame MAMP-Regeln/Anleitungen gelesen, vorhandenen Browserfall vor Übernahme auf Bytegleichheit geprüft; nur Testdatei übernommen, kein Core-/Instanz-Upgrade. Ergebnisse folgen im PR.
+
+## Regelabgleich vom 2026-12-24
+
+- Repository: Kilian70/humhub-modules-sociolog. Modulversion laut module.json: 1.0.37, Mindestversion: 1.18.0.
+- Zentraler Regelstand: [66ad0f4f0582500f9da785080c900864d4aa047a](https://github.com/Kilian70/humhub-ai-dev/tree/66ad0f4f0582500f9da785080c900864d4aa047a).
+- Bestehende konfigurierte HumHub-Ziele: 1.18.9, 1.19.6. PHP-Syntaxmatrix: 8.2, 8.3, 8.4.
+- Der gemeinsame aktive Prüfstand ist HumHub 1.19.6, PHP 8.5 ist ein zusätzliches vorgesehenes Prüfziel. Abweichende bisherige Prüfziele und modulspezifische Vorgaben bleiben erhalten. Die konkrete Runtime-Matrix wird bei einem beauftragten Modultest anhand der verfügbaren Umgebung ermittelt.
+- Der Regelabgleich dokumentiert die übernommenen gemeinsamen Regeln und Prüfwerkzeuge. Die tatsächlichen Modulprüfungen und offenen Änderungskennungen werden mit gesonderten Belegen dokumentiert.
