@@ -1,0 +1,66 @@
+name: HumHub-Regelstand und offene Änderungen
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'release/**'
+  workflow_dispatch:
+    inputs:
+      require_complete:
+        description: 'Offene fachliche Aufgaben als Fehler behandeln (Freigabeprüfung)'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '47 5 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  updates:
+    # External fork pull requests cannot access repository secrets.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Zentralen Lesezugriff prüfen
+        env:
+          READ_TOKEN: ${{ secrets.HUMHUB_AI_READ_TOKEN }}
+        run: |
+          if [ -z "$READ_TOKEN" ]; then
+            echo 'HUMHUB_AI_READ_TOKEN fehlt: lesender Zugriff auf privates humhub-ai-dev nötig.'
+            exit 1
+          fi
+      - name: Aktuelle zentrale Vorgaben lesen
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Kilian70/humhub-ai-dev
+          ref: main
+          token: ${{ secrets.HUMHUB_AI_READ_TOKEN }}
+          path: .humhub-ai-central
+          persist-credentials: false
+      - name: Regelstand und Belege prüfen
+        shell: bash
+        env:
+          REQUIRE_COMPLETE: ${{ github.event_name == 'workflow_dispatch' && inputs.require_complete }}
+        run: |
+          args=()
+          if [ "$REQUIRE_COMPLETE" != 'true' ]; then
+            args+=(--report-only)
+          fi
+          python3 tools/humhub-ai/updates.py --root . --framework .humhub-ai-central "${args[@]}" | tee "$RUNNER_TEMP/humhub-update-report.txt"
+      - name: Offene Aufgaben in Laufübersicht anzeigen
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/humhub-update-report.txt" ]; then
+            echo '### Regelstand und offene Prüfaufträge' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Dies ist ein Arbeitsbericht, keine HumHub-Kompatibilitätsfreigabe.' >> "$GITHUB_STEP_SUMMARY"
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/humhub-update-report.txt" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi

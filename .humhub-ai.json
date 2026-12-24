@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "module_id": "sociolog",
+  "targets": [
+    {
+      "humhub_version": "1.18.9",
+      "core_commit": "6a123e22ebd1316641254c92fdea2a79027954fe"
+    },
+    {
+      "humhub_version": "1.19.6",
+      "core_commit": "52e49dbab8b0bffd2c32f33b68967f446381e1ee"
+    }
+  ],
+  "php_versions": [
+    "8.2",
+    "8.3",
+    "8.4"
+  ],
+  "framework": {
+    "repository": "Kilian70/humhub-ai-dev",
+    "commit": "",
+    "bundle_digest": ""
+  }
+}

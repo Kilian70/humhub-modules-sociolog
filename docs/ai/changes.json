@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "changes": [
+    {
+      "id": "HH-API-001",
+      "title": "HumHub-Symbole je Zielversion abgleichen",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/PRUEFUNG.md",
+      "source_ref": "API-Prüfung 2026-12-16",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Klassen, Konstanten, Methoden und veraltete APIs gegen jeden Zielcommit prüfen. Optionale Module, dynamische Aufrufe und Versionszweige separat beurteilen."
+      ]
+    },
+    {
+      "id": "HH-SUPPORT-119-PLUS",
+      "title": "Aktiver Support ab HumHub 1.19, Prüfstand 1.19.6",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/REGELN.md#aktiver-versionsumfang",
+      "source_ref": "Nutzervorgabe: keine weitere 1.18-Pflege; aktiver Support 1.19 und höher",
+      "versions": ["all"],
+      "features": ["all"],
+      "checks": [
+        "Aktive Pflege und Testmatrix auf HumHub 1.19 und höher ausrichten; konkreter Prüfstand 1.19.6, keine pauschale Zusage für zukünftige Releases.",
+        "1.18 nicht mehr testen oder aus anderen Laborbefehlen mit ausführen. Bestehende Installationen, Daten, Sicherungen und alte Modulstände nicht ungefragt löschen oder migrieren.",
+        "Veraltete 1.18-Supportangaben im konkreten Modulauftrag transparent bereinigen; Release und Metadaten nicht allein durch zentrale Regelübernahme ändern. Historische Quellen bleiben erhalten."
+      ]
+    },
+    {
+      "id": "HH-1196-SECURITY-REGRESSION",
+      "title": "HumHub 1.19.6: Sicherheitskorrekturen und Regressionen prüfen",
+      "classification": "confirmed",
+      "source": "https://github.com/humhub/humhub/blob/52e49dbab8b0bffd2c32f33b68967f446381e1ee/CHANGELOG.md",
+      "source_ref": "52e49dbab8b0bffd2c32f33b68967f446381e1ee; Release 17.12.2026, geprüft 18.12.2026",
+      "versions": ["1.19.6"],
+      "features": ["all"],
+      "checks": [
+        "Tatsächlichen Zielkern und die fünf Release-Advisories je Versionsbereich prüfen; 1.19.6 ist konkreter Auditstand. Kernkorrekturen nicht als bestätigte Modulfehler ausgeben oder im Modul nachbauen.",
+        "Genutzte Admin-/Request-/Rich-Text-/Einladungsstellen, Identitätswechsel, Dateien, Sichtbarkeitscaches, Queue-/CLI-Abläufe und Barrierefreiheit nach docs/ai/PRUEFUNG.md untersuchen; frühere relevante Regressionen erhalten.",
+        "1.19.6-/PHP-Tests und Entwicklerquellen tatsächlich nachweisen. Fehlende Kern-Testsuiten im Release beachten; keine Testpakete in Webinstanzen installieren. Alte Testergebnisse nicht auf den neuen Patchstand übertragen.",
+        "Historische 1.18-Sicherheitsangaben erhalten; gemäss HH-SUPPORT-119-PLUS keine weitere 1.18-Pflege. Keine automatische Installation oder Mindestversionserhöhung."
+      ]
+    },
+    {
+      "id": "DP-01",
+      "title": "Datenschutz – Zweck und Datenminimierung",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-01",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Pro Feld und abgeleiteter Information Zweck, Quelle, Erforderlichkeit und Empfänger benennen. Optionale Felder leer testen. Freitext und Doppelablagen begründen."
+      ]
+    },
+    {
+      "id": "DP-02",
+      "title": "Datenschutz – Zugriffsrechte",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-02",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Lesen, Schreiben, Suche, Stream, Download und Export serverseitig je Objekt prüfen. Mit Eigentümer, Fremdkonto, Gast und zuständiger Rolle testen. Nach Rechteentzug alte Links wiederholen."
+      ]
+    },
+    {
+      "id": "DP-03",
+      "title": "Datenschutz – Sensible Daten",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-03",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Verfügbarkeit, Abwesenheitsgrund und Notiz getrennt schützen. Prüfen, ob «abwesend» genügt. Nur für die Aufgabe erforderliche Details anzeigen. Auch Rückschlüsse über Farben und Symbole prüfen."
+      ]
+    },
+    {
+      "id": "DP-04",
+      "title": "Datenschutz – Kontolöschung und Anonymisierung",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-04",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Austritt, Sperre, weiche und endgültige Löschung sowie Moduldeaktivierung getrennt untersuchen. IDs, Namen, Texte, Anhänge, Archive, Indizes und Versionen nachverfolgen. Archivkonto oder gelöster Fremdschlüssel allein belegt keine Anonymisierung."
+      ]
+    },
+    {
+      "id": "DP-05",
+      "title": "Datenschutz – Aufbewahrung",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-05",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Je Datenart Frist, Fristbeginn, Begründung, Verantwortliche, Ausnahmen, Sicherungen und Wiederherstellung festhalten. Fehlende Entscheidungen offenlassen. Keine pauschale Löschautomatik."
+      ]
+    },
+    {
+      "id": "DP-06",
+      "title": "Datenschutz – Auskunft und Berichtigung",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-06",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Mit Testidentität verknüpfte Daten auffinden, Auskunft und Korrektur nachvollziehen. Export auf Vollständigkeit, Empfänger und Daten Dritter prüfen. Verfahren für Löschanfragen dokumentieren."
+      ]
+    },
+    {
+      "id": "DP-07",
+      "title": "Datenschutz – Externe Dienste",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-07",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Empfänger, ausgehende Felder, Zweck, Standort, Dienstleister und Abschaltmöglichkeit dokumentieren. Browser- und Serveranfragen einschliesslich CDN und Telemetrie prüfen."
+      ]
+    },
+    {
+      "id": "DP-08",
+      "title": "Datenschutz – Protokolle",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-08",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Mit künstlichem Fehler Logs, Debugausgaben, Warteschlange und Auditverlauf auf unnötige Inhalte prüfen. Zugriff, Maskierung und Frist belegen."
+      ]
+    },
+    {
+      "id": "DP-09",
+      "title": "Datenschutz – Benachrichtigungen",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-09",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "E-Mail, Digest, Push-Vorschau, Kalender und Abolinks mit zwei Konten prüfen. Empfänger auch nach Rechteentzug und bei verzögertem Versand prüfen."
+      ]
+    },
+    {
+      "id": "DP-10",
+      "title": "Datenschutz – Voreinstellungen",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-10",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Frische Installation und neue Benutzer ohne eigene Konfiguration prüfen. Sichtbarkeit, Freigaben, optionale Erfassung und externe Übermittlung auf das Erforderliche begrenzen."
+      ]
+    },
+    {
+      "id": "DP-11",
+      "title": "Datenschutz – Dateien",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-11",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Original, Vorschaubild, ältere Version, temporären Export und Cache prüfen. Direktlink nach Rechteentzug und Entfernung mit Testdateien kontrollieren."
+      ]
+    },
+    {
+      "id": "DP-12",
+      "title": "Datenschutz – Tests und KI",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-12",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Nur synthetische Daten verwenden. Keine echten Personalangaben, Zugangsdaten, Produktionsauszüge, unbereinigten Screenshots oder Logs in KI-Anfragen, Git, CI und Berichte übernehmen."
+      ]
+    },
+    {
+      "id": "DP-13",
+      "title": "Datenschutz – Nachvollziehbarkeit",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/DATENSCHUTZ.md",
+      "source_ref": "Interne Prüfvorgabe 2026-12-14, DP-13",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Datenfluss, Zuständigkeit, Betreiberentscheidungen, Teststand, offene Punkte und nächste Prüfung dokumentieren. Nach Schema-, Rollen- oder Dienstwechsel aktualisieren."
+      ]
+    },
+    {
+      "id": "HH-MARKETPLACE-STRUCT-001",
+      "title": "Modulqualität und Veröffentlichung für eigene Module prüfen",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/MARKETPLACE.md",
+      "source_ref": "Interne Prüfziele nach Paket- und Einreichungscheckliste, Auszüge 2026-12-13",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Standard privat. MG-STRUCT-01 bis 06 am Release-ZIP prüfen. MG-STRUCT-07 und 08 nur bei ausdrücklich gewünschtem Marketplace-Profil prüfen.",
+        "Nach MARKETPLACE.md Datenerhalt, Rechte, Kernintegration, Versionstests, Bedienung, Übersetzungen, Lizenzen und externe Dienste unabhängig vom ZIP prüfen.",
+        "Events, Tabellenbereinigung und Abhängigkeiten separat belegen. Ohne ZIP Archivprüfung offenlassen."
+      ]
+    },
+    {
+      "id": "HH-MODULE-GUIDE-001",
+      "title": "Offizielle Anleitung zur Modulentwicklung abgleichen",
+      "classification": "framework",
+      "source": "https://github.com/humhub/humhub/blob/b251bcef64904961180df2bb43aba16536621b7d/docs/develop/module-development.md",
+      "source_ref": "b251bcef64904961180df2bb43aba16536621b7d (develop, 2026-12-13)",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Bei jeder Wochenprüfung die aktuelle module-development.md lesen und je Zielkern mit Ref und Datum belegen.",
+        "Nach PRUEFUNG.md Modulaufbau und Abhängigkeiten prüfen, einschliesslich statischer Konfiguration, Metadaten, Modulbild und Marketplace-Dokumentation nur bei ausdrücklich gewünschter Einreichungsprüfung.",
+        "Lebenszyklus und Abhängigkeiten je Zielversion testen. Empfehlungen, bestätigte Fehler und offene Tests getrennt festhalten."
+      ]
+    },
+    {
+      "id": "HH-ACCESSIBILITY-001",
+      "title": "Barrierefreiheit von Moduloberflächen entwickeln und belegen",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/PRUEFUNG.md#barrierefreiheit-der-moduloberfläche",
+      "source_ref": "Framework-Vorgabe vom 2026-12-13; W3C WCAG 2.2 und WAI/APG, Quellen in docs/QUELLEN.md",
+      "versions": ["all"],
+      "features": ["all"],
+      "checks": [
+        "Relevante Moduloberflächen und vollständige Aufgaben nach WCAG 2.2 A/AA und docs/ai/PRUEFUNG.md prüfen; fehlende eigene UI anhand des Codes begründen.",
+        "Tastatur/Fokus, Namen, Formulare/Dialoge, Kontrast/Zoom und dynamische Zustände prüfen; automatische, manuelle Tastatur- und tatsächliche Screenreader-Tests getrennt mit Werkzeugen und Versionen belegen.",
+        "Barrieren mit Modulstelle, UI-Zustand, blockierter Aufgabe und WCAG-Quelle dokumentieren; fehlende Runtime- oder Hilfsmitteltests offenlassen. Grüne Basisprüfungen bestätigen keine Barrierefreiheit."
+      ]
+    },
+    {
+      "id": "HH-ACCESS-MODELS",
+      "title": "Admin-Zugriff, fachliche Modellwahl und Webhook-Ausnahmen prüfen",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/REGELN.md#controller-modelle-und-begründete-ausnahmen",
+      "source_ref": "Framework-Vorgabe vom 2026-12-08; Kernreferenz 0755114f85c598fec6c416bb90471fc57b5ca939",
+      "versions": ["all"],
+      "features": ["all"],
+      "checks": [
+        "Admin-/Web-/Container-Controller und Daten-/Content-/Formmodelle anhand des tatsächlichen Codes und Zielkerns unterscheiden; eigene Vererbung und effektive Zugriffsregeln nachweisen.",
+        "Geschützte Routen direkt als Gast/Mitglied und berechtigte Rollen testen; Webhook-/CSRF-Ausnahmen mit Anbieterquelle und Tests ungültiger sowie wiederholter Requests belegen.",
+        "Nicht blockierende HH-Hinweise aus check.py fachlich einordnen; weder fehlende Treffer noch Klassenwechsel oder grüne Syntaxprüfung bestätigen Sicherheit."
+      ]
+    },
+    {
+      "id": "FRAMEWORK-SYNC-001",
+      "title": "Zentrale Regeln und Modulkopien abgleichen",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/AKTUALISIERUNG.md",
+      "source_ref": "Framework-Ablauf vom 2026-12-07",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Zentrale Regeln mit lokalen Ergänzungen zusammenführen; Konflikte ausdrücklich entscheiden.",
+        "Regelstand und offene Änderungskennungen mit updates.py prüfen; keine Modultests aus Regelübernahme ableiten."
+      ]
+    },
+    {
+      "id": "HH-1195-REGRESSION",
+      "title": "Gezielte Regressionsprüfung am tatsächlichen HumHub-1.19.5-Stand",
+      "classification": "confirmed",
+      "source": "https://github.com/humhub/humhub/blob/0755114f85c598fec6c416bb90471fc57b5ca939/CHANGELOG.md",
+      "source_ref": "0755114f85c598fec6c416bb90471fc57b5ca939",
+      "versions": [
+        "1.19.5"
+      ],
+      "features": [
+        "auth",
+        "notifications",
+        "files",
+        "module-activation"
+      ],
+      "checks": [
+        "Installierten Patchstand feststellen; nur genutzte Funktionen gemäss docs/ai/PRUEFUNG.md prüfen.",
+        "Anmeldung/Benutzerzuordnung, Aktivierungsstatus, Benachrichtigungen und Dateien je nach Modul prüfen; fehlende Dienste als offen dokumentieren."
+      ]
+    },
+    {
+      "id": "PHP85-RUNTIME",
+      "title": "Zusätzliches PHP-8.5-Prüfziel nach bestehender Vorgabe",
+      "classification": "framework",
+      "source": "https://github.com/Kilian70/humhub-ai-dev/blob/69bc51d60b245a85f27b2adf0964134ad4c0ba74/docs/VERSIONEN.md",
+      "source_ref": "69bc51d60b245a85f27b2adf0964134ad4c0ba74",
+      "versions": [
+        "1.19.5",
+        "1.19.6"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Aktuelle offizielle HumHub/PHP-Anforderungen vor einem Test erneut prüfen.",
+        "Syntax und echte Funktionstests trennen; Abhängigkeiten, Web/CLI/Cron/Queue und Deprecations nach VERSIONEN.md prüfen; bisherige Unterstützung erhalten."
+      ]
+    },
+    {
+      "id": "HH-120-PREPARATION",
+      "title": "Migration Guide und Vue-Integration am Entwicklungsstand vergleichen",
+      "classification": "development",
+      "source": "https://github.com/humhub/humhub/blob/b251bcef64904961180df2bb43aba16536621b7d/docs/develop/module-migrate-1.20.md",
+      "source_ref": "b251bcef64904961180df2bb43aba16536621b7d",
+      "versions": [
+        "1.20-development"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Aktuellen Release-Status und Kern-Commit neu bestimmen; Entwicklungsstand nicht als getestetes Release behandeln.",
+        "Genutzte APIs, Komponenten und Erweiterungspunkte mit Migration Guide und ui-js-vuejs.md vergleichen; nötige Anpassungen von freiwilligem Vue-Umbau trennen.",
+        "Inkompatible Änderungen getrennt vorbereiten und bisherigen Versionssupport erhalten."
+      ]
+    },
+    {
+      "id": "HH-SECURITY-BASELINE",
+      "title": "Bestehende öffentliche Sicherheitsmeldungen je unterstützter Version bewerten",
+      "classification": "framework",
+      "source": "https://github.com/humhub/humhub/security/advisories",
+      "source_ref": "Öffentliche Advisory-Metadaten vom 2026-12-07; changes/upstream-baseline.json",
+      "versions": [
+        "all"
+      ],
+      "features": [
+        "all"
+      ],
+      "checks": [
+        "Für jede unterstützte Kernversion die betroffenen Versionsbereiche und offiziellen Korrekturen der bestehenden Advisories lesen; Ergebnisse mit Quellen im Modulreview dokumentieren.",
+        "Kern-Sicherheitskorrekturen nicht als Modulfehler nachbauen. Eigene vergleichbare Zugriffspfade bei tatsächlicher Relevanz gezielt prüfen; offene Tests sichtbar lassen."
+      ]
+    }
+  ]
+}
