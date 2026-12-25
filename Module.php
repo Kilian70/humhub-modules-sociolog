@@ -33,7 +33,7 @@ class Module extends BaseModule
     public $resourcesPath = 'resources';
 
     /** 🧩 Modul-Version & Kompatibilität */
-    public string $version = '1.0.38';
+    public string $version = '1.0.39';
     public string $humhubMinVersion = '1.18';
     
   
@@ -128,6 +128,11 @@ public function init()
     // ============================================================
     private function ensureDefaultSettings(): void
     {
+        // HumHub instantiates disabled modules while listing them. Do not
+        // recreate settings after an explicit purge just by opening that list.
+        if (!Yii::$app->hasModule($this->id)) {
+            return;
+        }
         // Sicherheitscheck, falls Settings-Objekt noch nicht existiert
         if (!isset($this->settings)) {
             $this->settings = Yii::$app->settings->module('sociolog');
@@ -167,12 +172,29 @@ public function init()
         // Check before HumHub registers the module as enabled.
         \humhub\modules\sociolog\services\SociologMigrationService::assertSupportedDatabase();
         \humhub\modules\sociolog\services\LegacyUpgradeService::assertNormalRouteSafe();
-        return parent::enable();
+        $result = parent::enable();
+        if ($result !== false) {
+            $this->ensureDefaultSettings();
+        }
+        return $result;
     }
 
     public function getMigrationService(): \humhub\services\MigrationService
     {
         return \humhub\modules\sociolog\services\SociologMigrationService::create($this);
+    }
+
+    /** Pause the module without running uninstall or removing settings/files. */
+    public function disable()
+    {
+        if (method_exists(BaseModule::class, 'getModuleService')) {
+            $this->getModuleService()->disable();
+        } else {
+            // Registration-only API in the previously supported 1.18 core.
+            $manager = Yii::$app->moduleManager;
+            (new \ReflectionMethod($manager, 'disable'))->invoke($manager, $this);
+        }
+        return true;
     }
 
     // ============================================================

@@ -75,6 +75,7 @@ $globaleOrganeMitSchreibrecht = $globalOrgans !== '' ? preg_split('/[\r\n,]+/', 
   </h1>
 
   <div class="d-flex gap-2">
+    <?= Html::a(Yii::t('SociologModule.base', 'Einrichtung prüfen'), ['/sociolog/admin/setup'], ['class' => 'btn btn-light btn-sm text-dark']) ?>
     <?= Html::a(
         '<i class="fa fa-arrow-left me-1"></i> ' .
         Yii::t('SociologModule.base', 'Zurück'),
@@ -690,7 +691,7 @@ echo Html::encode(implode(', ', $names));
       </fieldset>
     </div>
 
-    <fieldset class="card border-warning p-3 mb-4">
+    <fieldset id="sociolog-archive-settings" class="card border-warning p-3 mb-4">
       <legend class="h5 fw-semibold text-warning mb-3">
         <i class="fa fa-archive me-1" aria-hidden="true"></i>
         <?= Yii::t('SociologModule.base', 'Archiv') ?>
@@ -752,6 +753,7 @@ echo Html::encode(implode(', ', $names));
   </div>
 </div>
 
+<div id="sociolog-maintenance"></div>
 <!-- Wartung / Manuelle Statusprüfung -->
 <div class="card shadow-sm mb-4">
   <div class="card-body">

@@ -23,7 +23,7 @@ class ReadAccess
 
     public static function mode(): string
     {
-        return (string)Yii::$app->getModule('sociolog')->settings->getUncached('readerMode', self::ALL);
+        return (string)(Yii::$app->getModule('sociolog')?->settings->getUncached('readerMode', self::ALL) ?? self::SELECTED);
     }
 
     public static function isSelected(?User $user): bool
@@ -59,6 +59,9 @@ class ReadAccess
 
     public static function canRead(Entry $entry, $user = null): bool
     {
+        if (!Yii::$app->hasModule('sociolog')) {
+            return false;
+        }
         $user = UserHelper::getUserByParam($user);
         if (!$user || (int)$user->status !== User::STATUS_ENABLED) {
             return false;
@@ -107,6 +110,10 @@ class ReadAccess
 
     public static function filterQuery($query, string $entryTable, $perspective = null): void
     {
+        if (!Yii::$app->hasModule('sociolog')) {
+            $query->andWhere('0=1');
+            return;
+        }
         $user = UserHelper::getUserByParam($perspective);
         if (!$user || (int)$user->status !== User::STATUS_ENABLED) {
             $query->andWhere('0=1');

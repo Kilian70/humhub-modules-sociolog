@@ -3,7 +3,12 @@
 
 Alle relevanten Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
-## [Unreleased]
+## [1.0.39] – 2026-12-25
+
+- Vorübergehendes Deaktivieren erhält Beschlüsse, Bilder, Dateiversionen, Berechtigungen und Einstellungen; eigene Abschaltaktion in der Einrichtungsübersicht.
+- Vollständige Deinstallation als gesonderter Vorgang mit Datenübersicht, ausgeschriebener Bestätigung, Sicherungsbestätigung und serverseitigem Systemadministrationsschutz. Native Bereinigung der Inhalte und Dateien, danach Entfernung aller eigenen Tabellen und Migrationsstände; fremde Inhalte werden vorab geschützt.
+- Neue Einrichtungsprüfung für Archivkonto, Betriebsverantwortliche, Kreiszuständigkeiten, Leserechte und den tatsächlich nachgewiesenen automatischen Tageslauf. Manuelle Statusprüfungen gelten nicht als Cron-Nachweis.
+- Deaktivierte Module legen beim Anzeigen in der HumHub-Modulverwaltung keine gelöschten Standardeinstellungen mehr an.
 
 ## [1.0.38] – 2026-12-25
 
