@@ -9,6 +9,7 @@ use humhub\modules\file\models\FileHistory;
 use humhub\modules\sociolog\models\Entry;
 use humhub\modules\sociolog\models\EntryFlow;
 use humhub\modules\sociolog\models\EntryReview;
+use humhub\modules\sociolog\models\InfoBoard;
 use humhub\modules\sociolog\models\Protocol;
 use humhub\modules\sociolog\services\ReadAccess;
 use humhub\modules\sociolog\services\SociologUserDeletionService;
@@ -429,6 +430,140 @@ class UserDeletionProtectionTest extends SociologTestCase
         $this->assertNull($queue->lastError);
         $this->assertNull(User::findOne($victim->id));
         $this->assertNull(Entry::findOne($entry->id));
+    }
+
+    private function boardImage(User $author): File
+    {
+        $settings = Yii::$app->getModule('sociolog')->settings;
+        $settings->set('infoBoardText', 'Synthetic board');
+        $board = InfoBoard::current();
+        $this->assertNotNull($board);
+        $file = new File(['object_model' => InfoBoard::getObjectModel(), 'object_id' => $board->id,
+            'file_name' => 'retained-board.png', 'mime_type' => 'image/png', 'public' => 0,
+            'created_by' => $author->id]);
+        $this->assertTrue($file->save());
+        $file->setStoredFileContent(file_get_contents(codecept_data_dir() . 'info-board.png'));
+        $file->updateAttributes(['updated_by' => $author->id]);
+        $settings->set('infoBoardText', '![Board](file-guid:' . $file->guid . ' "image")');
+        return File::findOne($file->id);
+    }
+
+    public function testBoardOnlyAuthorDeletionRetainsImageAndVersionsAcrossLayouts(): void
+    {
+        foreach ([['board', true], ['cards', true], ['board', false]] as [$layout, $enabled]) {
+            // The previous iteration deliberately unloaded the module to test
+            // a fresh queue worker. Never reuse that old settings manager.
+            $settings = Yii::$app->getModule('sociolog')->settings;
+            $victim = $this->syntheticUser();
+            $archive = $this->syntheticUser();
+            $this->configureArchive($archive);
+            $settings->set('infoPageLayout', $layout);
+            $settings->set('infoPageEnabled', $enabled);
+            $file = $this->boardImage($victim);
+            $this->assertTrue(FileHistory::createEntryForFile($file));
+            $history = FileHistory::findOne(['file_id' => $file->id]);
+            $this->assertNotNull($history);
+            $hash = $history->hash_sha1;
+            $text = '![Board](file-guid:' . $file->guid . ' "image")';
+            // Same model class, wrong setting: it must follow native deletion.
+            $settings->set('syntheticOtherSetting', 'Not the board');
+            $otherSetting = InfoBoard::findOne(['module_id' => 'sociolog', 'name' => 'syntheticOtherSetting']);
+            $outside = new File(['object_model' => InfoBoard::getObjectModel(), 'object_id' => $otherSetting->id,
+                'file_name' => 'unrelated.txt', 'mime_type' => 'text/plain', 'created_by' => $victim->id]);
+            $this->assertTrue($outside->save());
+            $outside->setStoredFileContent('Unrelated synthetic setting file');
+
+            $queue = new DeletionTestQueue();
+            $this->unloadSociolog();
+            $queue->executeSerialized(new DeleteUser(['user_id' => $victim->id]));
+            $this->assertNull($queue->lastError);
+            $this->assertNull(User::findOne($victim->id));
+            $kept = File::findOne($file->id);
+            $this->assertNotNull($kept);
+            $this->assertSame((int)$archive->id, (int)$kept->created_by);
+            $this->assertSame((int)$archive->id, (int)$kept->updated_by);
+            $this->assertSame($file->guid, $kept->guid);
+            $this->assertSame(0, (int)$kept->public);
+            $this->assertTrue($kept->isAssignedTo(InfoBoard::current()));
+            $bytes = file_get_contents(codecept_data_dir() . 'info-board.png');
+            $this->assertSame($bytes, $this->storedBytes($kept));
+            $keptHistory = FileHistory::findOne($history->id);
+            $this->assertNotNull($keptHistory);
+            $this->assertSame((int)$archive->id, (int)$keptHistory->created_by);
+            $this->assertSame($hash, $keptHistory->hash_sha1);
+            $this->assertSame($bytes, $this->storedBytes($kept, $keptHistory->getFileVariantId()));
+            $this->assertSame($text, Yii::$app->getModule('sociolog')->settings->getUncached('infoBoardText'));
+            $this->assertSame($enabled, $kept->canView(User::findOne(2)));
+            $this->assertFalse($kept->canView(User::findOne(5)));
+            $this->assertFalse(InfoBoard::current()->canEdit(User::findOne(2)));
+            $this->assertNull(File::findOne($outside->id));
+            $kept->delete();
+        }
+    }
+
+    private function storedBytes(File $file, $variant = null): string
+    {
+        $store = $file->store;
+        return method_exists($store, 'getContent')
+            ? $store->getContent($variant) : file_get_contents($store->get($variant));
+    }
+
+    public function testBoardVersionOnlyAuthorIsPreserved(): void
+    {
+        $victim = $this->syntheticUser();
+        $archive = $this->syntheticUser();
+        $this->configureArchive($archive);
+        $file = $this->boardImage(User::findOne(1));
+        $file->updateAttributes(['updated_by' => $victim->id]);
+        $file = File::findOne($file->id);
+        $this->assertTrue(FileHistory::createEntryForFile($file));
+        $history = FileHistory::findOne(['file_id' => $file->id]);
+        $this->assertSame((int)$victim->id, (int)$history->created_by);
+        $file->updateAttributes(['updated_by' => 1]);
+        $queue = new DeletionTestQueue();
+        $queue->executeSerialized(new DeleteUser(['user_id' => $victim->id]));
+        $this->assertNull($queue->lastError);
+        $this->assertNull(User::findOne($victim->id));
+        $this->assertSame((int)$archive->id, (int)FileHistory::findOne($history->id)->created_by);
+        $this->assertSame(1, (int)File::findOne($file->id)->created_by);
+        $this->assertSame(file_get_contents(codecept_data_dir() . 'info-board.png'),
+            $this->storedBytes(File::findOne($file->id), $history->getFileVariantId()));
+        $file->delete();
+    }
+
+    public function testBoardOnlyAuthorWithoutArchiveIsBlockedBeforeDeletion(): void
+    {
+        $victim = $this->syntheticUser();
+        $file = $this->boardImage($victim);
+        $this->configureArchive(User::findOne(5));
+        $queue = new DeletionTestQueue();
+        $queue->executeSerialized(new DeleteUser(['user_id' => $victim->id]));
+        $this->assertInstanceOf(\RuntimeException::class, $queue->lastError);
+        $this->assertNotNull(User::findOne($victim->id));
+        $this->assertSame((int)$victim->id, (int)File::findOne($file->id)->created_by);
+        $file->delete();
+    }
+
+    public function testBoardImageSoftDeletionUsesArchiveAndDisabledProtectionUsesNativeDeletion(): void
+    {
+        $victim = $this->syntheticUser();
+        $archive = $this->syntheticUser();
+        $this->configureArchive($archive);
+        $file = $this->boardImage($victim);
+        $queue = new DeletionTestQueue();
+        $queue->executeSerialized(new SoftDeleteUser(['user_id' => $victim->id]));
+        $this->assertNull($queue->lastError);
+        $this->assertSame(User::STATUS_SOFT_DELETED, (int)User::findOne($victim->id)->status);
+        $this->assertSame((int)$archive->id, (int)File::findOne($file->id)->created_by);
+        $file->delete();
+
+        $victim = $this->syntheticUser();
+        $file = $this->boardImage($victim);
+        Yii::$app->getModule('sociolog')->settings->set('preserveEntriesOnUserDelete', false);
+        $queue->executeSerialized(new DeleteUser(['user_id' => $victim->id]));
+        $this->assertNull($queue->lastError);
+        $this->assertNull(User::findOne($victim->id));
+        $this->assertNull(File::findOne($file->id));
     }
 }
 

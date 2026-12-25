@@ -699,12 +699,18 @@ echo Html::encode(implode(', ', $names));
       <div class="alert alert-light border mb-3">
         <?= Yii::t(
             'SociologModule.base',
-            'Diese Funktion überträgt Logbucheinträge, Protokoll-Verknüpfungen und Verlauf auf das Archiv-Benutzerkonto. Von der Person in HumHub hochgeladene Protokolldateien werden dadurch nicht übertragen.'
+            'Bei aktiviertem Archivschutz bleiben Logbucheinträge, Protokoll-Verknüpfungen, Verlauf und direkt zugeordnete Dateien samt älteren Dateiversionen erhalten. Dazu gehören auch Bilder der Infotafel, wenn die Informationsseite ausgeblendet ist oder Kacheln angezeigt werden.'
         ) ?>
         <br><strong><?= Yii::t(
             'SociologModule.base',
-            'Wichtig: Übertrage vor dem Löschen der Person deren hochgeladene Dokumente mit dem HumHub-Modul „Move content and users“ auf das Archiv-Benutzerkonto. Andernfalls können die Dateien beim Löschen aller Beiträge verloren gehen.'
+            'Nur verlinkte Dokumente an anderen Orten sind nicht durch diese Funktion geschützt. Sichere oder übertrage solche Dokumente vor der Benutzerlöschung an ihrem Speicherort.'
         ) ?></strong>
+        <?php if (!(bool)$model->preserveEntriesOnUserDelete): ?>
+          <p class="mb-0 mt-2"><strong><?= Yii::t(
+              'SociologModule.base',
+              'Der Archivschutz ist ausgeschaltet. Für ein dauerhaftes Beschlussarchiv aktiviere ihn und wähle ein dauerhaftes Archiv-Benutzerkonto aus.'
+          ) ?></strong></p>
+        <?php endif; ?>
       </div>
 
       <div class="row g-3">
@@ -713,7 +719,7 @@ echo Html::encode(implode(', ', $names));
               'uncheck' => 0,
           ])->hint(Yii::t(
               'SociologModule.base',
-              'Die Funktion greift nur bei der vollständigen Löschung eines Benutzers. Das normale Löschen einzelner Logbucheinträge bleibt unverändert.'
+              'Der Schutz greift bei weicher und vollständiger Benutzerlöschung. Das normale Löschen einzelner Logbucheinträge bleibt unverändert. Inhalte und Dateien werden dem Archivkonto zugeordnet; personenbezogene Angaben im Text werden nicht anonymisiert.'
           )) ?>
         </div>
 

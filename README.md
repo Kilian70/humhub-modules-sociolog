@@ -11,15 +11,24 @@
  
 # Sociolog – Logbuch-Modul für HumHub
 
-**Version:** 1.0.37
+**Version:** 1.0.38
 
-**Release:** 1.0.37 vom 10.11.2026.
+**Release:** 1.0.38 vom 25.12.2026.
 
-Die Informationsseite kann als bisherige **Kacheln** oder als frei gestaltbare **Infotafel** mit Text, Bildern und Links angezeigt werden. Beim Umschalten bleiben beide Inhalte und die hochgeladenen Bilder erhalten. Kacheln bleiben die Voreinstellung.
+Der Archivschutz erhält jetzt auch Bilder der Infotafel und ältere Dateiversionen
+bei Benutzerlöschung, selbst bei ausgeblendeter Informationsseite oder Kachelansicht.
+Dafür müssen der Archivschutz aktiviert und ein dauerhaftes Archivkonto ausgewählt sein.
+Fremde Dateien werden weiterhin regulär gelöscht.
 
-In den gemeinsamen MAMP-Instanzen HumHub **1.18.7** und **1.19.3** wurden je 115 Tests mit 6.421 Assertions ohne Fehler abgeschlossen (je ein vorhandener versionsbedingter Skip). Je ein Browsertest mit 19 Assertions bestätigt Bild-Upload, Speichern und wiederholtes Umschalten. Die GitHub-Prüfungen des Release-Commits werden in den Release-Hinweisen dokumentiert.
+MAMP mit HumHub **1.19.6**, PHP 8.3.30: 119 Modultests / 6’530 Assertions ohne
+Fehler, ein versionsbedingter Skip. Zusätzlich besteht der echte Browserfall
+für Bildupload und Layoutwechsel mit 19 Assertions. Weitere GitHub-Ergebnisse
+stehen in den Release-Hinweisen.
 
-[Änderungen in 1.0.37](AENDERUNGEN-1.0.37.md) · [Update-Anleitung](UPDATE-1.0.37.md) · [Prüfbericht und Grenzen](docs/ai/INFOTAFEL-2026-11-10.txt). **Gegenüber 1.0.36 keine neue Datenbankmigration.** Für ältere Installationen gelten weiterhin die bisherigen Update-Hinweise.
+[Änderungen in 1.0.38](AENDERUNGEN-1.0.38.md) · [Update-Anleitung](UPDATE-1.0.38.md) ·
+[Betrieb und Kurzanleitung](docs/BETRIEB.md). **Keine neue Datenbankmigration.**
+Die Tabellenbereinigung bei Deinstallation bleibt eine bekannte Abweichung von
+MG-STRUCT-04; dieses Update führt keine zusätzliche Datenlöschung beim Deaktivieren ein.
 
 **Author & Maintainer:** Kilian Schmid 
 **Kompatibel mit:** HumHub 1.18+   
@@ -98,8 +107,10 @@ Konto übertragen. Das konfigurierte Archivkonto ist selbst gegen Löschung gesc
 Eigene Logbuch-Spaces müssen erhalten bleiben: Beim Löschen des Benutzers die
 Option zum Löschen seiner Spaces ausschalten, damit HumHub deren Eigentum übergibt.
 
-Direkt einem vorhandenen Logbucheintrag zugeordnete Anhänge einschließlich ihrer
-Dateihistorien werden ebenfalls auf das Archivkonto übertragen. Dateien an anderen
+Direkt einem vorhandenen Logbucheintrag zugeordnete Anhänge sowie Bilder der
+Infotafel einschließlich ihrer Dateihistorien werden ebenfalls auf das Archivkonto
+übertragen. Der Infotafel-Schutz gilt auch bei Kachelansicht und ausgeschalteter
+Informationsseite. Dateien an anderen
 HumHub-Inhalten und externe Protokoll-Links müssen vor der Löschung separat geprüft
 und nötigenfalls mit **„Move content and users“** übertragen werden.
 

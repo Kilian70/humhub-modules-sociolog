@@ -28,6 +28,15 @@ jobs:
       humhub-branch: 0755114f85c598fec6c416bb90471fc57b5ca939
       php: '["8.2", "8.3", "8.4"]'
 
+  release-1196:
+    name: HumHub 1.19.6
+    uses: ./.github/workflows/codeception-base.yml
+    with:
+      module-id: sociolog
+      # Official v1.19.6 release; independent of the moving Stable checkout.
+      humhub-branch: 52e49dbab8b0bffd2c32f33b68967f446381e1ee
+      php: '["8.2", "8.3", "8.4", "8.5"]'
+
   develop:
     name: HumHub Develop
     uses: ./.github/workflows/codeception-develop.yml

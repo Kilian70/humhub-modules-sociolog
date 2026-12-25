@@ -1,5 +1,133 @@
 # Prüfbericht
 
+## Veröffentlichung 1.0.38 – 25.12.2026
+
+Nutzerauftrag: auf GitHub hochladen und eine neue Version veröffentlichen.
+Commit, Push, Übernahme und Veröffentlichung dieses geprüften Funktionsstands
+sind damit freigegeben. Paketprofil bleibt privat, keine Marketplace-Einreichung.
+Version in Module.php/module.json/composer.json auf 1.0.38 angehoben, README,
+Änderungen und Update-Anleitung aktualisiert. Keine weitere Laufzeitänderung.
+
+MG-STRUCT-04 bleibt als bekannte Abweichung offen. Der Nutzer hat nach dem
+Hinweis auf die offene Deinstallationsregelung die Veröffentlichung beauftragt.
+Die interne Paketvorgabe und das Erhaltungsziel werden so abgeglichen:
+keine neue Datenlöschung allein wegen der Paketregel, bisheriges Verhalten
+beibehalten, Abweichung in den Release-Hinweisen offen nennen. Der Paketprüfer
+wird mit zutreffendem --tables yes ausgeführt; sein Exit 1 bei fehlender
+uninstall.php bleibt dokumentiert. Weder eine Dummy-Migration noch falsche
+Tabellenangaben oder eine Änderung des zentralen Prüfers werden verwendet.
+Das Release ist keine vollständige interne Paketfreigabe und keine
+Marketplace-Freigabe. Die Bereinigung ist ein eigenständiger späterer Auftrag.
+
+Die endgültigen GitHub-Prüfungen, der Release-Commit und die Paket-Prüfsummen
+stehen in [Release v1.0.38](https://github.com/Kilian70/humhub-modules-sociolog/releases/tag/v1.0.38).
+
+
+## Infotafel-Dateischutz und Betriebsverbesserungen – 25.12.2026
+
+Auftrag: Verbesserungen aus der Januarprüfung umsetzen, insbesondere den Erhalt
+der Infotafel-Bilder, anschliessend MAMP mit HumHub 1.19.6 prüfen.
+Basis: Modul-main `40bfe0ad174923a39d986af26b5612cac9f181d7`, Arbeitsänderungen
+noch nicht veröffentlicht. Framework-main `353b67e65ad5b8ff1f69e4a91d66463baf51150d`
+über GitHub abgeglichen; updates.py ausgeführt. Die bestehenden 25 offenen
+Regelbewertungen werden durch diese Änderung nicht pauschal geschlossen.
+
+### Quellen und Ablauf
+
+- Offizieller [Modulguide](https://github.com/humhub/humhub/blob/a93b6adf4214c81af41e3a2fd66bb9bcd5af3f95/docs/develop/module-development.md),
+  [Migrationsleitfaden](https://github.com/humhub/humhub/blob/52e49dbab8b0bffd2c32f33b68967f446381e1ee/docs/develop/module-migrate-1.19.md)
+  und Security-Guide am Zielstand gelesen, Quellenstand 25.12.2026.
+- HumHub 1.19.6, Kern `52e49dbab8b0bffd2c32f33b68967f446381e1ee`:
+  `file/Events::onUserDelete`, File/FileHistory/StorageManager,
+  ActiveRecord::getObjectModel, Module::disable und MigrationService gelesen.
+  Native Benutzerlöschung entfernt weiterhin Dateien des gelöschten Erstellers.
+- `SociologUserDeletionService::logbookFileCondition` erfasst jetzt entweder
+  vorhandene Entry-Anhänge oder Dateien am aktuellen InfoBoard-Datensatz
+  (`module_id=sociolog`, `name=infoBoardText`). Keine Abhängigkeit von Layout
+  oder Sichtbarkeit der Seite. Dieselbe Bedingung schützt Referenzerkennung,
+  Dateiersteller/-bearbeiter und Dateiversionen; keine Dateibytes kopieren.
+- Neue vier Regressionstests ergänzen den vorhandenen nativen Queue-Löschtest:
+  ausschliesslicher Bildautor, Karten/Infotafel/versteckte Seite,
+  Original und ältere Bildversion mit unveränderten Bytes/GUID/Rechten,
+  nur an einer Version beteiligte Person, fehlendes Archivkonto,
+  Soft-Delete, ausgeschalteter Schutz sowie fremder Einstellungsdatensatz.
+- Archivhinweise in Deutsch/Englisch korrigiert, ausgeschalteten Zustand
+  erläutert und `docs/BETRIEB.md` für Einrichtung und Kreis-Zuständige ergänzt.
+  Keine automatische Aktivierung oder Auswahl eines Archivkontos.
+- Zusätzlich festes 1.19.6/PHP-8.2–8.5-CI-Ziel; vorhandene Ziele bleiben erhalten.
+  Der moderne Testloader wird erst nach der bestehenden Fähigkeitsprüfung per
+  Reflection aufgelöst. Alle fachlichen Assertions bleiben bestehen; der
+  Versions-Skip bleibt auf Stable erforderlich. Keine generelle Unterdrückung
+  von API-Hinweisen und kein Kompatibilitätsversprechen allein aus dem Prüfer.
+- `.gitattributes` schliesst Tests, Werkzeuge, `.github`, KI-Konfiguration und
+  `docs/ai` aus Git-Releasearchiven aus. Archivfilter mit `--worktree-attributes`
+  geprüft (180 Einträge, keine Entwicklungsverzeichnisse). Dieses Prüfarchiv
+  stammt von HEAD und enthält nicht die uncommitteten Änderungen; kein neues
+  Release-Paket zur Installation oder Veröffentlichung daraus erstellen.
+
+### Teststand und Ergebnisse
+
+Gemeinsame vorhandene MAMP-Instanz HumHub 1.19.6, PHP 8.3.30, MySQL 8.0.44.
+Vor Übernahme Sicherung `backups/20261225-082710` durch zentralen lab.py-Runner.
+Installierte Dateien vor Übernahme mit Git-Basis verglichen; ausschliesslich
+Sociolog in 1.19 aktualisiert. Die vorbestehende Versionsangabe 1.0.36 in der
+installierten Module.php wurde an die Projektbasis 1.0.37 angeglichen.
+Keine Änderung an 1.18, anderen Modulen oder manuellen Inhalten/Einstellungen.
+Neue Tests ausschliesslich auf der isolierten automatischen Kopie und
+humhub_auto_119 durch zentralen Runner; keine zusätzliche Installation.
+
+- Syntax der fünf geänderten PHP-Dateien: PHP 8.2.26, 8.3.30, 8.4.17, 8.5.2 OK.
+- Basisprüfung und tests/validate-module.php bestanden; git diff --check OK.
+- HH-API-001: je 150 PHP-Dateien, Exit 0; 1.18.9 am konfigurierten Commit
+  `6a123e22ebd1316641254c92fdea2a79027954fe` 38 Hinweise, 1.19.6 am obigen
+  Release-Commit 39 Hinweise. Kein METHOD/CONST/PARSE-Fehler mehr.
+  Bekannte CLASS-Hinweise bleiben: bedingte Notification-Klassen,
+  klassenexistenzgeprüfte Stable/Develop-Zweige und optionales Kalender-Modul;
+  Test-Queue-Vererbung UNRESOLVED, alter Test-Konstantenalias DEPRECATED.
+  1.18 dabei nur statisch geprüft, kein neuer Laufzeitnachweis.
+- MAMP-Unit: 119 Tests, 6530 Assertions, keine Fehler; ein vorhandener
+  versionsbedingter Skip für die moderne Record-API auf Stable. Vier neue
+  Löschtests bestanden. Vollständiger Lauf nach Testkorrektur: 77,936 Sekunden.
+  Im ersten Lauf war nur der neue Mehrfach-Layout-Test rot: Nach dem bewusst
+  simulierten Modulneustart hielt er einen alten Settings-Manager fest. Pro
+  Durchlauf wird dieser jetzt neu geholt und der gespeicherte Text frisch gegen
+  die bekannte Datei-GUID geprüft. Die Bild-/Versionsprüfungen bleiben erhalten.
+- MAMP-Browser: InfoPageLayoutCest, 1 Test / 19 Assertions bestanden
+  (32,792 Sekunden). Echter Bildupload, Speichern, Wechsel zu Kacheln und
+  zurück; Text bleibt erhalten und das Bild wird erneut tatsächlich geladen.
+
+### Datenschutz und Grenzen
+
+DP-01 belegt für die Änderung: bestehende Dateien/IDs, keine neuen Felder.
+DP-02/11: keine erweiterten Leserechte; Zuordnung, public=0, aktive Leser,
+deaktiviertes Konto und fremde Datensätze sind Teil der neuen Tests.
+DP-03 offen als Betreiberentscheidung: Angaben in Beschlüssen/Begründungen.
+DP-04: Archivübertragung ist beabsichtigter Datenerhalt, keine Anonymisierung;
+native Löschung bei ausgeschaltetem Schutz bleibt erhalten.
+DP-05/06 offen: betriebliche Fristen und Auskunft-/Berichtigungsabläufe.
+DP-07/09 unverändert: keine zusätzlichen externen Dienste/Benachrichtigungen.
+DP-08 unverändert: keine neuen Logdaten; bestehendes Transferprotokoll.
+DP-10: Archivoption bleibt bewusst konfigurierbar; Hinweis bei ausgeschaltetem
+Schutz ergänzt. DP-12: nur synthetische Benutzer und Testdateien.
+DP-13: Quellen, Änderung und Ergebnisse hier nachvollziehbar dokumentiert.
+
+Keine neue Datenbankmigration, Mindestversion oder Releaseversion.
+Keine neue GitHub-Ausführung oder Develop-Runtime dieses Arbeitsstands.
+Keine vollständige Tastatur-/Screenreader- oder WCAG-Prüfung. Es wurden nur
+Hinweistexte in bestehenden Formularstrukturen ergänzt, keine neuen Controls.
+Produktivrollen, Archivkonto, Cron/Queue, HTTPS/CSP, externe Dokumentrechte und
+Wiederherstellung einer produktiven Sicherung bleiben Betreiberprüfungen.
+
+Die fehlende `migrations/uninstall.php` (MG-STRUCT-04) bleibt offen: Im Zielkern
+führt schon `Module::disable()` die Uninstall-Migration aus. Eine neue
+Tabellenlöschung würde damit das bisherige Datenverhalten beim Deaktivieren
+ändern. Kein solches Löschverhalten in dieser Erhaltungsänderung einführen.
+Der vollständige Paketcheck bleibt deshalb trotz bereinigtem Archivfilter
+bei MG-STRUCT-04 rot; kein freigegebenes Release-ZIP behaupten.
+
+Unversionierte lokale Duplikatdateien unverändert erhalten; nicht übertragen.
+Kein Commit, Push, Merge oder Release im Rahmen dieses Auftrags.
+
 
 ## Explizite HumHub-1.19.4-Prüfung – 16.11.2026
 
