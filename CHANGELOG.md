@@ -5,6 +5,13 @@ Alle relevanten Änderungen an diesem Projekt werden in dieser Datei dokumentier
 
 ## [Unreleased]
 
+## [1.0.38] – 2026-12-25
+
+- Archivschutz erhält auch Bilder der Infotafel samt Dateiversionen bei Benutzerlöschung, einschliesslich ausgeblendeter Informationsseiten und Kachelansicht. Fremde Dateien bleiben vom Archivschutz ausgeschlossen.
+- Archivhinweise erläutern die geschützten Dateien, verlinkte Dokumente und den ausgeschalteten Zustand; neue Betriebsanleitung für Kreis-Zuständige.
+- Fester Laufzeittest für HumHub 1.19.6 mit PHP 8.2–8.5 zusätzlich zu den bestehenden Zielen. Versionsabhängigen API-Aufruf im Test erst nach Fähigkeitsprüfung auflösen.
+- Git-Releasearchive schliessen Entwicklungs-, Test- und KI-Dateien aus.
+
 ## [1.0.37] – 2026-11-10
 
 - Informationsseite wahlweise als bisherige Kacheln oder frei gestaltbare Infotafel anzeigen. Beide Inhalte bleiben beim Umschalten erhalten; Kacheln bleiben Voreinstellung.

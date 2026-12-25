@@ -46,7 +46,10 @@ class NotificationCompatibilityTest extends SociologTestCase
             NotificationCompatibility::send($class, $entry, $actor, $recipient);
             $record = Notification::find()->where(['class' => $class, 'user_id' => $recipient->id])->orderBy(['id' => SORT_DESC])->one();
             $this->assertNotNull($record);
-            $object = \humhub\modules\notification\components\NotificationManager::load($record);
+            // Resolve the optional Record API only after the capability guard.
+            // Stable does not provide load(); static API checks also scan skipped tests.
+            $loader = new \ReflectionMethod(\humhub\modules\notification\components\NotificationManager::class, 'load');
+            $object = $loader->invoke(null, $record);
             $this->assertSame($class, get_class($object));
             $this->assertTrue($object->canReceive($recipient));
             $params = (new \ReflectionMethod($object, 'getMessageParams'))->invoke($object);

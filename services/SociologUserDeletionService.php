@@ -10,6 +10,7 @@ use humhub\modules\file\models\FileHistory;
 use humhub\modules\sociolog\models\Entry;
 use humhub\modules\sociolog\models\EntryFlow;
 use humhub\modules\sociolog\models\EntryReview;
+use humhub\modules\sociolog\models\InfoBoard;
 use humhub\modules\sociolog\models\Organ;
 use humhub\modules\sociolog\models\Protocol;
 use humhub\modules\sociolog\models\SpaceConfig;
@@ -158,8 +159,8 @@ final class SociologUserDeletionService
             Organ::updateAll(['updated_by' => $archiveUserId], ['updated_by' => $userId]);
 
             // Core's user-deletion handler also deletes uploads by their author.
-            // Only transfer files assigned to existing logbook entries; preserve
-            // unrelated files' normal deletion semantics and never touch bytes.
+            // Include the board even while cards are selected or the info page
+            // is disabled. Unrelated settings and uploads must not be archived.
             $fileIds = self::logbookFiles()->select('id');
             File::updateAll(['created_by' => $archiveUserId], ['and',
                 ['created_by' => $userId], self::logbookFileCondition(),
@@ -194,8 +195,14 @@ final class SociologUserDeletionService
 
     private static function logbookFileCondition(): array
     {
-        return ['and', ['object_model' => Entry::getObjectModel()],
-            ['in', 'object_id', Entry::find()->select('id')]];
+        return ['or',
+            ['and', ['object_model' => Entry::getObjectModel()],
+                ['in', 'object_id', Entry::find()->select('id')]],
+            ['and', ['object_model' => InfoBoard::getObjectModel()],
+                ['in', 'object_id', InfoBoard::find()->select('id')->where([
+                    'module_id' => 'sociolog', 'name' => 'infoBoardText',
+                ])]],
+        ];
     }
 
     private static function ownsLogbookSpace(User $user): bool
