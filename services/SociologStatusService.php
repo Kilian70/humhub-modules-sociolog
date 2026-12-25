@@ -10,9 +10,14 @@ use humhub\modules\sociolog\models\Entry;
 class SociologStatusService
 {
 
-public static function run(): void
+public static function run(bool $automatic = false): void
 {
     $start = microtime(true);
+    $settings = Yii::$app->getModule('sociolog')->settings;
+    if ($automatic) {
+        $settings->set('lastAutomaticStatusAttempt', date('Y-m-d H:i:s'));
+        $settings->set('lastAutomaticStatusRunSuccess', false);
+    }
 
     try {
 
@@ -86,6 +91,11 @@ public static function run(): void
 			'lastStatusRunError',
 			null
 		);
+
+        if ($automatic) {
+            $settings->set('lastAutomaticStatusRun', date('Y-m-d H:i:s'));
+            $settings->set('lastAutomaticStatusRunSuccess', true);
+        }
 
     } catch (\Throwable $e) {
 

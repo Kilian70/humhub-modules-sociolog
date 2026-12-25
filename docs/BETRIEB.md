@@ -2,6 +2,17 @@
 
 ## Vor dem Einsatz
 
+In den Moduleinstellungen **Einrichtung prüfen** öffnen. Die Übersicht zeigt
+den gespeicherten Stand für Archivkonto, Betriebsverantwortliche, Zuständigkeiten
+je Kreis, Leserechte und den automatischen täglichen Statuslauf. Sie verändert
+keine Einstellungen. Hinweise führen zur passenden Einstellungsseite.
+
+Ein manueller Statuslauf bestätigt den täglichen Cron nicht. Nach dem Update
+wird der neue automatische Nachweis erst mit dem nächsten erfolgreichen
+HumHub-Tageslauf gesetzt. Nach mehr als 36 Stunden oder einem fehlgeschlagenen
+automatischen Lauf erscheint ein Hinweis. Ein breiter Lesemodus wird ausdrücklich
+angezeigt; die Übersicht ersetzt keine Zugriffstests mit den beteiligten Konten.
+
 1. In den Moduleinstellungen festlegen, wer das Logbuch betreibt und wer lesen darf.
    Unter **Betrieb des Logbuches** die verantwortlichen Personen oder Gruppen eintragen.
 2. Je Space einstellen, ob alle Space-Administrator:innen oder nur ausgewählte
@@ -73,5 +84,44 @@ gerade die Kacheln angezeigt werden oder die Informationsseite ausgeblendet ist.
   erfolgreichen Statuslauf in der Modulverwaltung kontrollieren.
 - Datenbank und Uploads gemeinsam sichern und eine Wiederherstellung in einer
   getrennten Umgebung erproben. CSV-Exporte ersetzen keine vollständige Sicherung.
-- Moduldeaktivierung ist kein Archivverfahren: HumHub entfernt dabei
-  Moduleinstellungen. Vor Deaktivierung oder Entfernung vollständig sichern.
+- Für längere Pausen und vor einer endgültigen Entfernung vollständig sichern.
+
+## Vorübergehend abschalten
+
+Unter **Einrichtung prüfen** den Knopf **Logbuch vorübergehend abschalten**
+verwenden. Auch das normale Deaktivieren in der HumHub-Modulverwaltung erhält
+jetzt Logbuchtabellen, Beschlüsse, Verlauf, Berechtigungen, Einstellungen,
+Infotafel-Bilder und Dateiversionen. Zum Fortsetzen das Modul in der
+HumHub-Modulverwaltung erneut aktivieren; die bisherigen Inhalte bleiben erhalten.
+
+Während das Modul abgeschaltet ist, laufen seine Status-, Benachrichtigungs-
+und Archivprüfungen nicht. Benutzerkonten mit Logbuchinhalten erst nach
+Wiederaktivierung und Kontrolle des Archivschutzes löschen.
+
+## Endgültig löschen
+
+1. Datenbank und Uploads vollständig sichern und eine Zeit wählen, in der
+   niemand am Logbuch arbeitet. Die Aktion benötigt ein aktives Modul.
+2. Als Systemadministration **Einrichtung prüfen → Endgültige Datenlöschung
+   vorbereiten** öffnen. Die angezeigten Datenmengen und den Löschumfang lesen.
+3. **LOGBUCH LÖSCHEN** eingeben und die vollständige Sicherung bestätigen.
+4. **Alle Logbuchdaten endgültig löschen** ausführen. Das Modul wird abgeschaltet;
+   Beschlüsse einschließlich Papierkorb, Überprüfungen, Verlauf, zugeordnete
+   Dateien und Versionen, Infotafel, Einstellungen, eigene Berechtigungen und
+   alle neun Logbuchtabellen werden entfernt. Die eigene Migrationshistorie
+   wird bereinigt; eine erneute Aktivierung ist eine frische Installation.
+5. Falls auch der Programmcode entfernt werden soll, danach die normale
+   HumHub-Funktion zum Entfernen der Moduldateien verwenden. Diese allein
+   ersetzt die ausdrücklich bestätigte Datenlöschung nicht.
+
+Benutzerkonten, Spaces, fremde Inhalte, Sicherungen und extern verlinkte
+Dokumente bleiben erhalten. Die Routine bricht vor Änderungen ab, wenn
+Lesecontainer oder Fremdschlüssel von anderen Daten benutzt werden oder
+verwaiste Content-Verknüpfungen eine vorherige Integritätsprüfung erfordern.
+Erzeugte Logbuchtermine werden über die native API des verfügbaren Kalender-
+Moduls bereinigt; eine ausgeschaltete oder entfernte Kalenderinstallation
+und externe Ablagen sind separat zu prüfen.
+
+Datenbankänderungen und Dateilöschung lassen sich nicht gemeinsam zurückrollen.
+Bei einem Fehler den Datenbestand prüfen und nötigenfalls die vollständige
+Sicherung wiederherstellen, bevor das Logbuch erneut aktiviert wird.

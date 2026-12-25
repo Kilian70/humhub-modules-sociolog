@@ -845,3 +845,14 @@ html[data-bs-theme="dark"] .badge-sociolog-expired {
 .sociolog-info-board .card-body { overflow-wrap: anywhere; }
 .sociolog-info-board img { max-width: 100%; height: auto; }
 .sociolog-info-board table { max-width: 100%; }
+
+/* Setup and destructive actions remain legible independently of theme colors. */
+.sociolog-setup-status--ok { background: #146c43; color: #fff; }
+.sociolog-setup-status--warning { background: #fff3cd; color: #664d03; }
+.sociolog-setup-status--info { background: #cff4fc; color: #055160; }
+.sociolog-purge-warning { background: #fff1f2; color: #5f1422; border: 1px solid #a31d35; }
+.sociolog-purge-warning h2 { color: inherit; }
+.btn.sociolog-purge-button { background: #9f1239; border-color: #9f1239; color: #fff; }
+.btn.sociolog-purge-button:hover,
+.btn.sociolog-purge-button:focus { background: #831843; border-color: #831843; color: #fff; }
+.btn.sociolog-purge-button:focus { outline: 3px solid #0b3550; outline-offset: 2px; }

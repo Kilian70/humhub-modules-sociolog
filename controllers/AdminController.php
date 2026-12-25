@@ -10,6 +10,9 @@ use yii\helpers\Html;
 use yii\filters\VerbFilter;
 
 use humhub\modules\sociolog\models\SettingsForm;
+use humhub\modules\sociolog\models\PurgeForm;
+use humhub\modules\sociolog\services\SetupCheckService;
+use humhub\modules\sociolog\services\LogbookPurgeService;
 use humhub\modules\sociolog\models\Entry;
 use humhub\modules\sociolog\models\SpaceConfig;
 use humhub\modules\sociolog\models\Organ;
@@ -39,10 +42,60 @@ class AdminController extends Controller
                 'run-status-check' => ['POST'],
                 'check-user' => ['POST'],
                 'delete-organ' => ['POST'],
+                'setup' => ['GET'],
+                'pause' => ['POST'],
+                'purge' => ['GET', 'POST'],
             ],
         ];
 
         return $behaviors;
+    }
+
+    private function requireSystemAdministrator(): void
+    {
+        $user = Yii::$app->user->identity;
+        if (!$user instanceof User || (int)$user->status !== User::STATUS_ENABLED || !$user->isSystemAdmin(false)
+            || (method_exists(Yii::$app->user, 'getImpersonation') && Yii::$app->user->getImpersonation()->isActive())) {
+            throw new ForbiddenHttpException(Yii::t('SociologModule.base', 'Nur die Systemadministration darf diese Aktion ausführen.'));
+        }
+    }
+
+    public function actionSetup()
+    {
+        $this->requireSystemAdministrator();
+        return $this->render('setup', ['checks' => SetupCheckService::run()]);
+    }
+
+    public function actionPause()
+    {
+        $this->requireSystemAdministrator();
+        if (!Yii::$app->request->isPost) {
+            throw new \yii\web\MethodNotAllowedHttpException();
+        }
+        $this->module->disable();
+        Yii::$app->session->setFlash('success', Yii::t('SociologModule.base', 'Das Logbuch ist abgeschaltet. Beschlüsse, Bilder und Einstellungen bleiben erhalten. Erneutes Aktivieren ist über die Modulverwaltung möglich.'));
+        return $this->redirect(['/admin/module/list']);
+    }
+
+    public function actionPurge()
+    {
+        $this->requireSystemAdministrator();
+        $model = new PurgeForm();
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            try {
+                if ($this->module->getMigrationService()->uninstall() === false) {
+                    throw new \RuntimeException('Logbook uninstall failed.');
+                }
+                Yii::$app->session->setFlash('success', Yii::t('SociologModule.base', 'Die Logbuchdaten wurden endgültig gelöscht und das Modul wurde deaktiviert.'));
+                return $this->redirect(['/admin/module/list']);
+            } catch (\DomainException $error) {
+                $model->addError('confirmation', $error->getMessage());
+            } catch (\Throwable $error) {
+                Yii::error(['message' => 'Logbook purge failed; inspect backups and database state.', 'type' => get_class($error)], 'sociolog');
+                throw new \yii\web\ServerErrorHttpException(Yii::t('SociologModule.base', 'Die Löschung konnte nicht vollständig abgeschlossen werden. Datenbestand und Sicherung prüfen, bevor das Logbuch wieder aktiviert wird.'), 0, $error);
+            }
+        }
+        return $this->render('purge', ['model' => $model, 'counts' => LogbookPurgeService::inventory()]);
     }
 
     /**

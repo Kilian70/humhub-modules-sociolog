@@ -11,24 +11,26 @@
  
 # Sociolog – Logbuch-Modul für HumHub
 
-**Version:** 1.0.38
+**Version:** 1.0.39
 
-**Release:** 1.0.38 vom 25.12.2026.
+**Release:** 1.0.39 vom 25.12.2026.
 
-Der Archivschutz erhält jetzt auch Bilder der Infotafel und ältere Dateiversionen
-bei Benutzerlöschung, selbst bei ausgeblendeter Informationsseite oder Kachelansicht.
-Dafür müssen der Archivschutz aktiviert und ein dauerhaftes Archivkonto ausgewählt sein.
-Fremde Dateien werden weiterhin regulär gelöscht.
+Deaktivieren erhält Beschlüsse, Bilder und Einstellungen. Die endgültige
+Datenlöschung ist ein eigener, ausdrücklich zu bestätigender Vorgang für die
+Systemadministration. Unter **Moduleinstellungen → Einrichtung prüfen** werden
+Archivkonto, Zuständigkeiten, Leserechte und der automatische Tageslauf geprüft.
 
-MAMP mit HumHub **1.19.6**, PHP 8.3.30: 119 Modultests / 6’530 Assertions ohne
-Fehler, ein versionsbedingter Skip. Zusätzlich besteht der echte Browserfall
-für Bildupload und Layoutwechsel mit 19 Assertions. Weitere GitHub-Ergebnisse
+MAMP mit HumHub **1.19.6**, PHP 8.3.30: 130 Modultests / 6’656 Assertions ohne
+Fehler, ein versionsbedingter Skip. Zusätzlich bestehen drei Browserfälle
+mit 33 Assertions für Bilderhalt, Einrichtung und Löschschutz. Weitere GitHub-Ergebnisse
 stehen in den Release-Hinweisen.
 
-[Änderungen in 1.0.38](AENDERUNGEN-1.0.38.md) · [Update-Anleitung](UPDATE-1.0.38.md) ·
-[Betrieb und Kurzanleitung](docs/BETRIEB.md). **Keine neue Datenbankmigration.**
-Die Tabellenbereinigung bei Deinstallation bleibt eine bekannte Abweichung von
-MG-STRUCT-04; dieses Update führt keine zusätzliche Datenlöschung beim Deaktivieren ein.
+[Änderungen in 1.0.39](AENDERUNGEN-1.0.39.md) · [Update-Anleitung](UPDATE-1.0.39.md) ·
+[Betrieb und Kurzanleitung](docs/BETRIEB.md). **Keine neue Update-Migration.**
+Die neue Deinstallationsmigration wird nur bei ausdrücklicher Deinstallation
+ausgeführt. Vor endgültiger Löschung vollständig sichern; dabei werden die
+eigenen Logbuchdaten und Tabellen dauerhaft entfernt. Benutzerkonten, Spaces
+und fremde Inhalte bleiben erhalten.
 
 **Author & Maintainer:** Kilian Schmid 
 **Kompatibel mit:** HumHub 1.18+   

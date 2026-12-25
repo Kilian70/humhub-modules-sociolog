@@ -329,6 +329,6 @@ class Events
     
     public static function onCronRun()
 {
-    \humhub\modules\sociolog\services\SociologStatusService::run();
+    \humhub\modules\sociolog\services\SociologStatusService::run(true);
 }
 }

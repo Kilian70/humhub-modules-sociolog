@@ -1,5 +1,145 @@
 # Prüfbericht
 
+## Veröffentlichung 1.0.39 – 25.12.2026
+
+Nutzerauftrag nach erfolgreicher lokaler Prüfung: „Bitte auf GitHub hochladen
+und eine neue Version veröffentlichen.“ Commit, Push, Übernahme nach main und
+Release des geprüften Funktionsumfangs sind damit beauftragt. Kein produktives
+Deployment und keine Marketplace-Einreichung. Frühere Aussagen „unveröffentlicht“
+im Entwicklungsnachweis unten beschreiben dessen damaligen Zeitpunkt.
+
+GitHub-main vor Freigabe weiterhin `e99ac9bbee8daf36bba870b30d21d17c84618d62`;
+aktueller zentraler Regelstand unverändert
+`353b67e65ad5b8ff1f69e4a91d66463baf51150d`, erneut über GitHub verglichen und
+updates.py ausgeführt. Offene Regelbewertungen bleiben offen. Der vorab im Chat
+genannte Quellen-/Verständnisnachweis gilt für diesen Veröffentlichungsumfang:
+geprüfte Funktion übernehmen, Versionsnummern und Anleitungen auf 1.0.39
+bringen, privates Installationspaket bauen und GitHub-Laufzeittests auswerten.
+Keine Änderungen an Supportzusagen oder bisherigen Update-Migrationen.
+
+`Module.php`, `module.json` und `composer.json` verwenden 1.0.39. Neue
+Änderungs- und Updatehinweise erklären Datenerhalt beim Pausieren, das separate
+irreversible Löschen und den erst beim nächsten Tages-Event erfassten
+automatischen Statusnachweis. Historische Release-Hinweise bleiben erhalten.
+Die bisherige Paketabweichung MG-STRUCT-04 ist durch die echte, separat
+ausgelöste Deinstallationsmigration behoben; das ist keine vollständige
+Datenschutz-/Marketplace- oder Barrierefreiheitsfreigabe.
+
+Lokale Funktionsbelege stehen im folgenden Abschnitt. Paketprüfung,
+GitHub-Läufe, Release-Commit und SHA256 werden bei Abschluss auf der Release-Seite
+verlinkt. Löschen wurde ausschliesslich in der automatischen Datenbank getestet;
+manuelle Daten und 1.18 unverändert.
+
+## Deaktivierung, bestätigte Deinstallation und Einrichtungsprüfung – 25.12.2026
+
+Nutzerauftrag: Punkt 1 (Abschalten von endgültiger Löschung trennen) und
+Einrichtungsprüfung umsetzen, danach gemeinsame MAMP-Umgebung HumHub 1.19.6 testen.
+Basis `e99ac9bbee8daf36bba870b30d21d17c84618d62`, Modul 1.0.38; neue Änderungen
+unveröffentlicht. Kein Commit, Push oder Release beauftragt.
+Framework `353b67e65ad5b8ff1f69e4a91d66463baf51150d` über GitHub verglichen,
+updates.py ausgeführt. Vorhandene offene Regelbewertungen nicht pauschal geschlossen.
+
+### Quellen und Umsetzung
+
+- Offizieller Modulguide an `a93b6adf4214c81af41e3a2fd66bb9bcd5af3f95`,
+  Module/ModuleService/ModuleManager/MigrationService, DisableModuleJob,
+  ContentActiveRecord, File/FileHistory und Settings-Caches am Release-Kern
+  `52e49dbab8b0bffd2c32f33b68967f446381e1ee` gelesen. Ebenso alte Registrierung
+  in 1.18.9 für den bereits zugesagten Versionsbereich; Metadaten nicht verändert.
+- `Module::disable()` nutzt nur die native Deregistrierung. Es führt keine
+  Uninstall-Migration oder Einstellungsbereinigung aus. Ein Abschaltknopf in
+  der neuen Übersicht benutzt POST und serverseitige Systemadministrationsrechte.
+  Custom-Leseabfragen verweigern im abgeschalteten Zustand den Zugriff.
+- `migrations/uninstall.php` führt die vollständige explizite Bereinigung aus.
+  Entry-Hard-Delete und native Dateilöschung behandeln Content, Anhänge und
+  Dateiversionen. Zugeordnete Infotafel-Dateien werden vor ihrem Setting entfernt.
+  Eigene Modul-/Container-Einstellungen und Berechtigungen werden bereinigt;
+  ausschliesslich die neun ausdrücklich genannten Tabellen werden in
+  Abhängigkeitsreihenfolge entfernt. Keine Fremdschlüssel global ausschalten.
+  Die native MigrationService-Routine entfernt danach nur die eigene Historie.
+- Preflight schützt fremde Containerinhalte und externe Fremdschlüssel;
+  verwaiste Content-Verknüpfungen erfordern vorher Integritätsprüfung. Ein
+  MySQL/MariaDB-Namenslock verhindert parallele Purge-Aufrufe. Fehler während
+  Datei-/DDL-Bereinigung können nicht atomar zurückgerollt werden.
+- Die endgültige Webaktion verlangt frische Systemadmin-Gruppenzugehörigkeit,
+  aktives Konto, keinen Benutzerwechsel, POST, native CSRF-Prüfung, die genaue
+  Bestätigung und bestätigte Sicherung. GET und unvollständige Formulare löschen
+  nichts. Deaktivieren sowie Entfernen der Moduldateien sind keine Purge-Auslöser.
+- Disabled-Module werden von HumHub zur Anzeige instanziiert. Das setzt jetzt
+  keine gelöschten Defaults mehr; Initialisierung erfolgt beim aktiven Modul
+  und nach erfolgreichem Enable.
+- Einrichtungsprüfung ist lesend: gültiges Archivkonto, aktive Betreiber,
+  wirksame Kreis-Schreibrechte aktueller Mitglieder, Lesemodus/aktive Lesende,
+  frischer erfolgreicher automatischer Lauf. Nur das tägliche Event schreibt
+  den neuen automatischen Nachweis; manuelle Statusläufe tun dies nicht.
+  Breiter Lesemodus erscheint als Hinweis, keine Sicherheitsfreigabe.
+- Alle neuen Hinweise sind Deutsch/Englisch. Semantische Tabellenüberschriften,
+  Formularlabels, Textstatus zusätzlich zu Farben und dunkle Schrift auf hellen
+  Statusfarben. Tastatur- und CSRF-Browserprüfung durchgeführt; kein vollständiger
+  Screenreader-/WCAG-Nachweis.
+
+### Tests und Schutz der gemeinsamen Umgebung
+
+Regeln und vorhandene Anleitungen gelesen. MAMP-Kern 1.19.6, PHP 8.3.30,
+MySQL 8.0.44. Vollsicherung `backups/20261225-091459` vor Übernahme.
+Nur abgeglichene Sociolog-Dateien in 1.19 übernommen, Konflikte per Hashvergleich
+geschützt. Neue Codeänderungen über den zentralen Runner vorbereitet.
+Löschtests ausschliesslich in humhub_auto_119; keine manuellen Konten, Inhalte
+oder Module abgeschaltet/gelöscht. 1.18 und andere Projekte unverändert.
+
+Neue Tests prüfen native Deaktivierung/Wiederaktivierung einschließlich
+Rohdaten, Dateien, Rechte und Cacheverhalten; GET/fehlende Bestätigungen;
+Gast/Mitglied/Betriebsrolle; fremde Content-Verweise; vollständige bestätigte
+Bereinigung und frische Installation. Einrichtungsfälle prüfen fehlende und
+veraltete Konfiguration, inaktive Personen, Mitgliedschaft und echte Cron-Belege.
+Browserfälle prüfen Übersicht, Tastaturfokus, echten POST ohne CSRF, fehlende
+Bestätigung sowie Abschalten und wieder tatsächlich geladenes Bild.
+
+Abgeschlossene Ergebnisse über den gemeinsamen zentralen Runner:
+
+- Vollständige Unit-Suite: 130 Tests, 6656 Assertions, ein bestehender
+  versionsabhängiger Skip; keine Fehler (`sociolog-lifecycle-unit-all.log`).
+- Gezielt Lebenszyklus/Löschung: 6 Tests, 105 Assertions; Einrichtungsprüfung:
+  5 Tests, 21 Assertions. Diese Tests sind auch in der vollständigen Suite enthalten.
+- Abschliessende Browser-Suite nach der Darstellungskorrektur: 3 Tests,
+  33 Assertions (`sociolog-lifecycle-browser-final.log`). Bilder nach Layoutwechsel
+  und Wiederaktivierung tatsächlich geladen; POST ohne CSRF trotz beider
+  korrekter Bestätigungen mit HTTP 400 abgewiesen. Gültige Eingaben erreichen
+  die native Clientvalidierung; der Browserfall stoppt vor der echten Löschung.
+  Die vollständige Löschung ist separat in der isolierten Unit-Datenbank geprüft.
+- Übersicht und Löschwarnung anhand Screenshots geprüft, Tab-Reihenfolge zum
+  Sicherungskästchen im Browser geprüft; kein mobiler oder Screenreader-Test.
+- Basisprüfung und privater ZIP-Strukturcheck erfolgreich. Statischer
+  API-Abgleich gegen 1.19.6 und den bisherigen 1.18.9-Referenzkern erfolgreich,
+  einschliesslich manueller Bewertung dynamischer/optionaler API-Hinweise.
+  Kein Laufzeittest unter 1.18; keine Freigabe allein aus statischen Prüfern.
+
+Prüfprotokolle und Screenshots sind lokal gesichert. Arbeitsstand nicht
+committet oder veröffentlicht; Modulversion unverändert 1.0.38. Der tägliche
+Statusnachweis wird erst durch das nächste tatsächliche erfolgreiche Tages-Event
+in der manuellen Installation gesetzt und wurde dort nicht künstlich erzeugt.
+
+### Datenschutz und offene Grenzen
+
+DP-01 belegt: keine zusätzlichen personenbezogenen Daten; nur Statuszeitpunkte.
+DP-02: neue Aktionen strikt Systemadministration; Rechte unverändert beim Pausieren.
+DP-03/05/06 offen: redaktionelle Inhalte, Fristen, Auskunft/Berichtigung bleiben
+Betreiberentscheidungen. DP-04/11: Pausieren erhält Daten, bestätigtes Purge
+entfernt die eigenen Daten; Sicherungen/extern verlinkte Dokumente bleiben.
+DP-07/09: keine neuen externen Dienste oder Empfänger, abgeschaltetes Modul
+führt keine eigenen Prüfungen aus. Konten erst bei aktivem Archivschutz löschen.
+DP-08: keine Formularinhalte/SQL-Daten in neuen Fehlerlogs, nur Fehlerklasse.
+DP-10: Prüfung schreibt keine Einstellungen und aktiviert keine Rechte automatisch.
+DP-12: ausschliesslich synthetische Testdaten. DP-13: Ablauf/Quellen hier,
+Betriebsentscheidungen und Wiederherstellung bleiben gesondert nachzuweisen.
+
+Purge unterstützt hier MySQL/MariaDB ohne Tabellenpräfix, wie der bestehende
+Installationspfad. Kalenderbereinigung über verfügbares Originalmodul; eine
+ausgeschaltete/entfernte Kalenderinstallation separat prüfen. Keine automatische
+Löschung von Backups, fremden Dateien oder verlinkten Dokumenten.
+GitHub/Develop und Produktions-HTTPS/CSP sind nicht Teil dieser lokalen Prüfung.
+Die veröffentlichten Hinweise zu 1.0.38 weiter unten bleiben historisch erhalten.
+
 ## Veröffentlichung 1.0.38 – 25.12.2026
 
 Nutzerauftrag: auf GitHub hochladen und eine neue Version veröffentlichen.

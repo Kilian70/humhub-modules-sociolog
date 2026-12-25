@@ -17,6 +17,20 @@ use humhub\modules\content\models\Content;
 class SociologCalendarService
 {
 
+    /** Remove only generated logbook appointments during explicit full deletion. */
+    public static function purgeLogbookEntries(): void
+    {
+        if (!self::isAvailable()) {
+            return;
+        }
+        foreach (CalendarEntry::find()->where(['like', 'uid', 'sociolog-entry-%', false])->each(100) as $appointment) {
+            if (preg_match('/^sociolog-entry-[0-9]+$/D', (string)$appointment->uid)
+                && !$appointment->hardDelete()) {
+                throw new \RuntimeException('Could not remove a generated logbook appointment.');
+            }
+        }
+    }
+
     private static function isAvailable(): bool
     {
         return Yii::$app->getModule('calendar', false) !== null
