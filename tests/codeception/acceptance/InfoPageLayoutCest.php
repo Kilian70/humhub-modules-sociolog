@@ -133,8 +133,12 @@ JS
             $I->waitForElementVisible('.humhub-richtext-image-edit button', 10);
             $I->click('.humhub-richtext-image-edit button');
             $I->waitForElementVisible('.ProseMirror-prompt', 10);
-            Assert::assertStringContainsString($file->guid, $I->grabValueFrom('.ProseMirror-prompt form > div:nth-of-type(1) input'));
-            $I->fillField('.ProseMirror-prompt form > div:nth-of-type(3) input', $prefix . ' [aktuell] – Räume & Pläne ' . $index);
+            // Develop uses labelled modal-body fields with stable ID suffixes;
+            // 1.19 keeps the legacy direct form children without those IDs.
+            $sourceField = '.ProseMirror-prompt input[id$="-src"], .ProseMirror-prompt form > div:nth-of-type(1) input';
+            $altField = '.ProseMirror-prompt input[id$="-alt"], .ProseMirror-prompt form > div:nth-of-type(3) input';
+            Assert::assertStringContainsString($file->guid, $I->grabValueFrom($sourceField));
+            $I->fillField($altField, $prefix . ' [aktuell] – Räume & Pläne ' . $index);
             $I->click('.ProseMirror-prompt-submit');
             $I->waitForElementNotVisible('.ProseMirror-prompt', 10);
             $I->waitForJS('return document.querySelector(' . json_encode($image) . ').getAttribute("alt")===' . json_encode($prefix . ' [aktuell] – Räume & Pläne ' . $index) . ';', 10);

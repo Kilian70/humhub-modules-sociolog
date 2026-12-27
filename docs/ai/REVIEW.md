@@ -38,6 +38,12 @@ Die HTML-Artefakte belegten danach die tatsächliche Zählursache: Chrome fügt
 ein zusätzliches `img.ProseMirror-separator` ohne Dateireferenz für die
 Cursorposition ein. Die strikte Bildzählung berücksichtigt jetzt ausschliesslich
 `img[data-file-guid]`; erwartete Anzahl und Datei-/Textprüfungen unverändert.
+Nächster Lauf: alle elf 1.19.5-/1.19.6-/Stable-Kombinationen erfolgreich;
+Develop scheiterte ausschliesslich am Legacy-Feldselektor im modernisierten
+Bilddialog. `richtext/core/prompt.js` am Core-Commit gelesen und HTML-Artefakt
+verglichen: beschriftete Felder in `modal-body` mit `-src`/`-alt`-IDs. Test
+unterstützt diese und unverändert die Legacy-Felder von 1.19, weiterhin mit
+exakter Datei-UUID und Beschreibung. Keine Änderung an Anwendung oder Paket.
 
 MAMP- und Datenschutzbelege im Richtext-Bericht unten. Metadaten-, Paket-,
 erneute Paketregression und GitHub-Ergebnisse werden bei Abschluss auf der
