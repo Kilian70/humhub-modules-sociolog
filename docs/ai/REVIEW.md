@@ -25,6 +25,9 @@ Der neue Browserfall berücksichtigt jetzt wie der bestehende Fall den
 ImageAltTextModal-Dialog nach Upload unter Develop. Native Plugin-Quellen
 und Dialog am HumHub-Commit `8faebb1996c7707ac8f94d9e6283fe2f589d36a4`
 gelesen. Kein Anwendungscode für diesen Testzweig verändert.
+Die erneute Paketprüfung fand ein offenes Upload-Menü, das nach synthetischer
+Dateiauswahl den nächsten Editor-Klick verdeckte. Browserfall schliesst es jetzt
+über den nativen Menüschalter; sämtliche Datei-/Text-/Zuordnungsprüfungen bleiben.
 
 MAMP- und Datenschutzbelege im Richtext-Bericht unten. Metadaten-, Paket-,
 erneute Paketregression und GitHub-Ergebnisse werden bei Abschluss auf der

@@ -63,6 +63,13 @@ JS
                 $I->click('.modal.show .modal-footer .btn-primary');
                 $I->waitForElementNotVisible('.modal.show', 10);
             }
+            // A synthetic FileList does not open an OS picker whose focus change
+            // would normally close this menu. Close it through its native toggle.
+            if ($I->executeJS('var e=document.querySelector("#sociolog-info-board .ProseMirror-menu-uploadFile");return !!e && e.getClientRects().length>0;')) {
+                $this->scrollToClickable($I, '#sociolog-info-board .ProseMirror-menu-insert-dropdown');
+                $I->click('#sociolog-info-board .ProseMirror-menu-insert-dropdown');
+                $I->waitForElementNotVisible('#sociolog-info-board .ProseMirror-menu-uploadFile', 5);
+            }
         }
         $this->editSpecialDescriptions($I, $files, 'Vor Speichern');
         $this->save($I);
