@@ -28,6 +28,12 @@ gelesen. Kein Anwendungscode für diesen Testzweig verändert.
 Die erneute Paketprüfung fand ein offenes Upload-Menü, das nach synthetischer
 Dateiauswahl den nächsten Editor-Klick verdeckte. Browserfall schliesst es jetzt
 über den nativen Menüschalter; sämtliche Datei-/Text-/Zuordnungsprüfungen bleiben.
+Der erste GitHub-Lauf am korrigierten Stand scheiterte nur im neuen Browserfall:
+HTTP-Upload und Datenbankdatei vorhanden, aber Bild-Einfügung nach synthetischem
+FileList-Ereignis nicht rechtzeitig erkannt. Auf den bestehenden WebDriver-
+Dateiauswahlweg umgestellt; Unicode-Namen beim initialen Vergleich kanonisch
+normalisiert, danach der ursprüngliche Datenbankname bytegenau erhalten geprüft.
+Keine Schutzprüfung entfernt und kein Timeout erhöht.
 
 MAMP- und Datenschutzbelege im Richtext-Bericht unten. Metadaten-, Paket-,
 erneute Paketregression und GitHub-Ergebnisse werden bei Abschluss auf der

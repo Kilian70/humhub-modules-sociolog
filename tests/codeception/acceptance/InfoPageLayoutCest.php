@@ -42,18 +42,17 @@ JS
             $I->click('#sociolog-info-board .ProseMirror-menu-insert-dropdown');
             $I->waitForElementVisible('#sociolog-info-board .ProseMirror-menu-uploadFile', 5);
             $I->click('#sociolog-info-board .ProseMirror-menu-uploadFile');
-            // Submit real PNG bytes and the original name via the browser file
-            // input. HumHub's filename validation and HTTP upload remain active.
-            $encoded = base64_encode(file_get_contents(codecept_data_dir() . $name));
-            $I->executeJS('var bytes=Uint8Array.from(atob(' . json_encode($encoded) . '),c=>c.charCodeAt(0));var dt=new DataTransfer();dt.items.add(new File([bytes],' . json_encode($name) . ',{type:"image/png"}));var input=document.querySelector("#sociolog-info-board-file-upload");input.files=dt.files;input.dispatchEvent(new Event("change",{bubbles:true}));');
+            // Use the same native selection as the existing upload test, including
+            // Selenium's remote file transfer when the browser is in a container.
+            $I->attachFile('#sociolog-info-board-file-upload', $name);
             $I->waitForJS('return window.sociologSpecialUpload !== null;', 20);
             $upload = $I->executeJS('return window.sociologSpecialUpload;');
             Assert::assertSame(200, $upload['status']);
             Assert::assertEmpty($upload['result']['files'][0]['error'] ?? null);
             $file = File::findOne(['guid' => $upload['result']['files'][0]['guid']]);
             Assert::assertNotNull($file);
-            Assert::assertSame($storedName, $file->file_name);
-            $storedNames[$file->guid] = $storedName;
+            Assert::assertSame($storedName, \Normalizer::normalize($file->file_name, \Normalizer::FORM_C));
+            $storedNames[$file->guid] = $file->file_name;
             $files[] = $file;
             $I->waitForJS('return document.querySelectorAll("#sociolog-info-board .ProseMirror img").length===' . count($files) . ';', 15);
             // Develop asks for an accessible description immediately after upload.
@@ -63,8 +62,8 @@ JS
                 $I->click('.modal.show .modal-footer .btn-primary');
                 $I->waitForElementNotVisible('.modal.show', 10);
             }
-            // A synthetic FileList does not open an OS picker whose focus change
-            // would normally close this menu. Close it through its native toggle.
+            // Close any remaining upload menu through its native toggle before
+            // clicking the editor again.
             if ($I->executeJS('var e=document.querySelector("#sociolog-info-board .ProseMirror-menu-uploadFile");return !!e && e.getClientRects().length>0;')) {
                 $this->scrollToClickable($I, '#sociolog-info-board .ProseMirror-menu-insert-dropdown');
                 $I->click('#sociolog-info-board .ProseMirror-menu-insert-dropdown');
