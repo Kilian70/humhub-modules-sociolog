@@ -44,6 +44,10 @@ Bilddialog. `richtext/core/prompt.js` am Core-Commit gelesen und HTML-Artefakt
 verglichen: beschriftete Felder in `modal-body` mit `-src`/`-alt`-IDs. Test
 unterstützt diese und unverändert die Legacy-Felder von 1.19, weiterhin mit
 exakter Datei-UUID und Beschreibung. Keine Änderung an Anwendung oder Paket.
+Danach Develop/PHP 8.5 erfolgreich; drei übrige Develop-Browserläufe trafen
+beim nächsten kleinen Bild auf ein altes schwebendes Bildmenü. Das bereits
+vorhandene Entfernen dieses Menüs erfolgt jetzt vor der Hit-Target-Prüfung,
+statt erst danach. Native Dialogbedienung und sämtliche Datenprüfungen bleiben.
 
 MAMP- und Datenschutzbelege im Richtext-Bericht unten. Metadaten-, Paket-,
 erneute Paketregression und GitHub-Ergebnisse werden bei Abschluss auf der

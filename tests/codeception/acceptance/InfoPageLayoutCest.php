@@ -123,11 +123,13 @@ JS
     {
         foreach ($files as $index => $file) {
             $image = '#sociolog-info-board .ProseMirror img[data-file-guid="' . $file->guid . '"]';
+            // Clear the prior floating menu before checking the next image's
+            // hit target: Develop may restore focus to that menu after closing.
+            $I->executeJS('document.querySelectorAll(".humhub-richtext-inline-menu").forEach(e=>e.remove());');
             $I->waitForElementVisible($image, 15);
             $this->scrollToClickable($I, $image);
             // Leave the previous node and its floating menu before hovering the
             // next small image; otherwise a stale menu may edit the prior node.
-            $I->executeJS('document.querySelectorAll(".humhub-richtext-inline-menu").forEach(e=>e.remove());');
             $I->moveMouseOver('#sociolog-info-board .ProseMirror-menu-insert-dropdown');
             $I->moveMouseOver($image);
             $I->waitForElementVisible('.humhub-richtext-image-edit button', 10);
