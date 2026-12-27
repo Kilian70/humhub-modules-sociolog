@@ -3,12 +3,144 @@
 namespace sociolog\acceptance;
 
 use humhub\modules\sociolog\models\SettingsForm;
+use humhub\modules\sociolog\models\InfoBoard;
+use humhub\modules\file\models\File;
+use humhub\modules\user\models\User;
 use PHPUnit\Framework\Assert;
 use sociolog\AcceptanceTester;
 use Yii;
 
 class InfoPageLayoutCest
 {
+    public function uploadSpecialNamesAndEditDescriptionsWithoutLosingImages(AcceptanceTester $I): void
+    {
+        $s = Yii::$app->getModule('sociolog')->settings;
+        $s->set('infoPageEnabled', true);
+        $s->set('infoPageLayout', 'board');
+        $s->set('infoBoardText', 'Special filename regression');
+        $s->set('showReviewInCalendar', false);
+        $s->set('preserveEntriesOnUserDelete', false);
+        $s->set('notificationRecipientMode', SettingsForm::NOTIFICATION_MODE_ALL);
+        $I->amAdmin();
+        $this->openSettings($I);
+        $I->selectOption('#settingsform-infopagelayout', 'board');
+        $I->waitForElementVisible('#sociolog-info-board .ProseMirror', 15);
+        $files = [];
+        $storedNames = [];
+        foreach (['Plan [1].png' => 'Plan _1_.png', 'Überprüfung äöü ß.png' => 'Überprüfung äöü ß.png', 'Plan & Raum + #1 (neu).png' => 'Plan & Raum + #1 (neu).png'] as $name => $storedName) {
+            $this->scrollToClickable($I, '#sociolog-info-board .ProseMirror');
+            $I->click('#sociolog-info-board .ProseMirror');
+            $I->pressKey('#sociolog-info-board .ProseMirror', ' Image ');
+            $I->executeJS(<<<'JS'
+window.sociologSpecialUpload = null;
+var input = jQuery('#sociolog-info-board-file-upload');
+humhub.require('ui.widget.Widget').instance(input).on('uploadEnd.sociologSpecial', function(e, data) {
+    window.sociologSpecialUpload = {status: data.jqXHR ? data.jqXHR.status : 0, result: data.result};
+});
+JS
+            );
+            $I->click('#sociolog-info-board .ProseMirror-menu-insert-dropdown');
+            $I->waitForElementVisible('#sociolog-info-board .ProseMirror-menu-uploadFile', 5);
+            $I->click('#sociolog-info-board .ProseMirror-menu-uploadFile');
+            // Submit real PNG bytes and the original name via the browser file
+            // input. HumHub's filename validation and HTTP upload remain active.
+            $encoded = base64_encode(file_get_contents(codecept_data_dir() . $name));
+            $I->executeJS('var bytes=Uint8Array.from(atob(' . json_encode($encoded) . '),c=>c.charCodeAt(0));var dt=new DataTransfer();dt.items.add(new File([bytes],' . json_encode($name) . ',{type:"image/png"}));var input=document.querySelector("#sociolog-info-board-file-upload");input.files=dt.files;input.dispatchEvent(new Event("change",{bubbles:true}));');
+            $I->waitForJS('return window.sociologSpecialUpload !== null;', 20);
+            $upload = $I->executeJS('return window.sociologSpecialUpload;');
+            Assert::assertSame(200, $upload['status']);
+            Assert::assertEmpty($upload['result']['files'][0]['error'] ?? null);
+            $file = File::findOne(['guid' => $upload['result']['files'][0]['guid']]);
+            Assert::assertNotNull($file);
+            Assert::assertSame($storedName, $file->file_name);
+            $storedNames[$file->guid] = $storedName;
+            $files[] = $file;
+            $I->waitForJS('return document.querySelectorAll("#sociolog-info-board .ProseMirror img").length===' . count($files) . ';', 15);
+            // Develop asks for an accessible description immediately after upload.
+            if ($I->grabMultiple('image-alt-text-modal, [data-vue-component="ImageAltTextModal"]')) {
+                $I->waitForElementVisible('#imagealttext-alt', 10);
+                $I->fillField('#imagealttext-alt', 'Upload description ' . count($files));
+                $I->click('.modal.show .modal-footer .btn-primary');
+                $I->waitForElementNotVisible('.modal.show', 10);
+            }
+        }
+        $this->editSpecialDescriptions($I, $files, 'Vor Speichern');
+        $this->save($I);
+        $this->assertStoredDescriptions($I, $files, 'Vor Speichern');
+        foreach ($files as $file) {
+            $file->refresh();
+            Assert::assertTrue($file->isAssignedTo(InfoBoard::current()), $file->file_name);
+            Assert::assertTrue($file->canView(User::findOne(2)));
+        }
+        $I->amOnPage('/sociolog/info/index');
+        $this->waitForSpecialImages($I);
+        $I->makeScreenshot('info-board-special-names-saved');
+        $this->openSettings($I);
+        $this->editSpecialDescriptions($I, $files, 'Geändert');
+        $this->save($I);
+        $this->assertStoredDescriptions($I, $files, 'Geändert');
+        foreach ($files as $file) {
+            Assert::assertTrue($file->refresh());
+            Assert::assertTrue($file->isAssignedTo(InfoBoard::current()));
+            Assert::assertSame($storedNames[$file->guid], $file->file_name);
+            $bytes = method_exists($file->store, 'getContent') ? $file->store->getContent() : file_get_contents($file->store->get());
+            Assert::assertSame(file_get_contents(codecept_data_dir() . 'info-board.png'), $bytes);
+        }
+        $I->amOnPage('/sociolog/info/index');
+        $this->waitForSpecialImages($I);
+        foreach ($files as $index => $file) {
+            $selector = '.sociolog-info-board img[data-file-guid="' . $file->guid . '"]';
+            $I->seeElement($selector);
+            // Older native renderers omit brackets in HTML alt text. The stored
+            // Markdown above must still preserve the exact description and UUID.
+            Assert::assertMatchesRegularExpression('/^Geändert \[?aktuell\]? – Räume & Pläne ' . $index . '$/u', $I->grabAttributeFrom($selector, 'alt'));
+        }
+        $I->makeScreenshot('info-board-special-descriptions-edited');
+        foreach (['cards', 'board'] as $layout) {
+            $this->openSettings($I);
+            $I->selectOption('#settingsform-infopagelayout', $layout);
+            $this->save($I);
+        }
+        $I->amOnPage('/sociolog/info/index');
+        $this->waitForSpecialImages($I);
+        $I->makeScreenshot('info-board-special-images-after-layout-switch');
+    }
+
+    private function waitForSpecialImages(AcceptanceTester $I): void
+    {
+        $I->waitForJS('var a=Array.from(document.querySelectorAll(".sociolog-info-board img"));return a.length===3 && a.every(i=>i.complete && i.naturalWidth>0);', 20);
+    }
+
+    private function editSpecialDescriptions(AcceptanceTester $I, array $files, string $prefix): void
+    {
+        foreach ($files as $index => $file) {
+            $image = '#sociolog-info-board .ProseMirror img[data-file-guid="' . $file->guid . '"]';
+            $I->waitForElementVisible($image, 15);
+            $this->scrollToClickable($I, $image);
+            // Leave the previous node and its floating menu before hovering the
+            // next small image; otherwise a stale menu may edit the prior node.
+            $I->executeJS('document.querySelectorAll(".humhub-richtext-inline-menu").forEach(e=>e.remove());');
+            $I->moveMouseOver('#sociolog-info-board .ProseMirror-menu-insert-dropdown');
+            $I->moveMouseOver($image);
+            $I->waitForElementVisible('.humhub-richtext-image-edit button', 10);
+            $I->click('.humhub-richtext-image-edit button');
+            $I->waitForElementVisible('.ProseMirror-prompt', 10);
+            Assert::assertStringContainsString($file->guid, $I->grabValueFrom('.ProseMirror-prompt form > div:nth-of-type(1) input'));
+            $I->fillField('.ProseMirror-prompt form > div:nth-of-type(3) input', $prefix . ' [aktuell] – Räume & Pläne ' . $index);
+            $I->click('.ProseMirror-prompt-submit');
+            $I->waitForElementNotVisible('.ProseMirror-prompt', 10);
+            $I->waitForJS('return document.querySelector(' . json_encode($image) . ').getAttribute("alt")===' . json_encode($prefix . ' [aktuell] – Räume & Pläne ' . $index) . ';', 10);
+        }
+    }
+
+    private function assertStoredDescriptions(AcceptanceTester $I, array $files, string $prefix): void
+    {
+        $text = $I->grabValueFrom('SettingsForm[infoBoardText]');
+        foreach ($files as $index => $file) {
+            Assert::assertStringContainsString('![' . $prefix . ' \\[aktuell\\] – Räume & Pläne ' . $index . '](file-guid:' . $file->guid, $text);
+        }
+    }
+
     private function openSettings(AcceptanceTester $I): void
     {
         $I->amOnPage('/sociolog/admin/index');

@@ -1,5 +1,50 @@
 # Prüfbericht
 
+## Veröffentlichung 1.0.40 – 27.12.2026
+
+Nutzerauftrag nach Abschluss der Richtext-Prüfung: auf GitHub hochladen und
+eine neue Version veröffentlichen. Commit, Push, Übernahme nach main und
+reguläres Release des geprüften Stands sind beauftragt. Kein Produktivdeployment
+und keine Marketplace-Einreichung. Frühere Aussagen „kein Release“ unten
+bezeichnen den damaligen Prüfauftrag.
+
+GitHub-main unverändert `439d1c5183ecf7ac3539f6f4a5f3348fa3f90f79`;
+aktueller Regelstand `3ef70a0d5c8dc42b6dd2bdf9900805661edf3cb7` erneut verglichen,
+updates.py ausgeführt. Offene Katalogbewertungen bleiben offen. Der vorab im
+Chat genannte Quellen-/Verständnisnachweis umfasst den geprüften Richtext-Fix,
+die Metadaten/Anleitungen und das private Installationspaket. HumHub-Quellen
+und native Dateiverwaltung sind im folgenden Richtext-Bericht belegt.
+
+Version in Module.php/module.json/composer.json und README auf 1.0.40.
+Entsprechend der Nutzerfestlegung „nur noch ab 1.19“ gilt bei dieser
+Veröffentlichung die Mindestversion 1.19.0; Metadatenprüfung entsprechend
+angepasst, PHP weiterhin ab 8.2. Bestehende 1.18-Daten und Modulstände erhalten,
+keine weiteren 1.18-Läufe. Keine neue Update-Migration.
+
+Der neue Browserfall berücksichtigt jetzt wie der bestehende Fall den
+ImageAltTextModal-Dialog nach Upload unter Develop. Native Plugin-Quellen
+und Dialog am HumHub-Commit `8faebb1996c7707ac8f94d9e6283fe2f589d36a4`
+gelesen. Kein Anwendungscode für diesen Testzweig verändert.
+
+MAMP- und Datenschutzbelege im Richtext-Bericht unten. Metadaten-, Paket-,
+erneute Paketregression und GitHub-Ergebnisse werden bei Abschluss auf der
+Release-Seite belegt. Lokale Benutzerduplikate werden nicht paketiert oder committed.
+
+## Richtext-Dateiverweise und Bildbeschreibungen – 27.12.2026
+
+Nutzerauftrag zur HumHub-Korrektur `8faebb1996c7707ac8f94d9e6283fe2f589d36a4`:
+Parser-Auswirkung auf die Infotafel prüfen, mit Sonderzeichen hochladen,
+Beschreibungen bearbeiten und Datenerhalt testen; erforderlichenfalls sicher
+für 1.18/1.19 anpassen. Kein Release beauftragt. Lokale Absicherung in
+InfoBoard/SettingsForm, native Datei- und Berechtigungsverwaltung erhalten.
+Nutzernachtrag während der Prüfung: nur noch ab 1.19 testen; 1.18 ist nicht
+mehr im Einsatz. Aktives API-Prüfziel und Projektanweisung angepasst, keine
+weiteren 1.18-Läufe. Massgeblich: MAMP 1.19.6, 136 Unit-Tests/6875 Assertions
+mit einem vorhandenen Skip; abschliessende Regression 6/219 und Browser 2/75
+erfolgreich. Keine Versionsanhebung, kein Commit, Push oder Release.
+Quellen, Vorher-/Nachherbelege, gemeinsame MAMP-Umgebung, Datenschutz und Grenzen:
+[gezielter Prüfbericht](RICHTEXT-BILDER-2026-12-27.md).
+
 ## Veröffentlichung 1.0.39 – 25.12.2026
 
 Nutzerauftrag nach erfolgreicher lokaler Prüfung: „Bitte auf GitHub hochladen

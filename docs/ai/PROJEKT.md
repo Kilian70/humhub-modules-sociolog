@@ -1,5 +1,17 @@
 # Sociolog: geprüfter Arbeitsstand vom 11.10.2026
 
+## Gezielte Richtext-Prüfung – 27.12.2026
+
+Nutzernachtrag: nur noch ab 1.19 testen, 1.18 ist nicht mehr im Einsatz. Das
+anfängliche 1.18-Prüfziel wurde zurückgenommen und aus .humhub-ai.json entfernt.
+Keine weiteren 1.18-Läufe oder Korrekturen dafür. Modulbasis
+1.0.39 `439d1c5183ecf7ac3539f6f4a5f3348fa3f90f79`; Quellenkorrektur HumHub
+`8faebb1996c7707ac8f94d9e6283fe2f589d36a4`. MAMP-Ziele tatsächlich 1.18.7 und
+1.19.6, PHP 8.3.30. Aktuelle zentrale Regeln
+`3ef70a0d5c8dc42b6dd2bdf9900805661edf3cb7` verglichen und berücksichtigt;
+keine pauschale Regelstatus-Freigabe. Keine Metadaten-, Core- oder
+Migrationsänderung. Quellen und Ergebnisse: [Prüfbericht](RICHTEXT-BILDER-2026-12-27.md).
+
 ## Develop-Kommentarzugriffstest, 09.11.2026
 
 - Lauf #50 / 42556984899: ein Fehler wegen entfernter alter CommentController-Klasse im Zugriffstest; kein erneuter Benachrichtigungsfehler. Develop-Core `e3ff8e7e9e15122d79a500969faa8c0df31496ff`, Modul 1.0.36 auf `5b22a7d53a6c763007efb8c0d53573068c93d993`.

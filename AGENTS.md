@@ -2,7 +2,7 @@
 
 ## Modulspezifischer Versionsumfang
 
-Die Modulmetadaten deklarieren HumHub ab 1.18.0. Die vorhandenen konfigurierten Prüfziele und projektspezifischen Testanforderungen gelten weiter. Der zentrale Regelstand legt den Schwerpunkt der aktiven Pflege auf HumHub 1.19. Eine Änderung des zugesagten Supports, der Mindestversion oder der Runtime-Matrix wird gesondert mit dem Nutzer abgestimmt. Die aktuelle Installation und der Erfolg von Funktionstests sind jeweils zu ermitteln.
+Nutzerfestlegung vom 27.12.2026: nur noch HumHub ab 1.19 testen und pflegen; 1.18 ist nicht mehr im Einsatz und kein Prüfziel. Aktueller konkreter MAMP-Prüfstand ist 1.19.6. Bestehende 1.18-Installationen, Daten und Modulstände unverändert erhalten; keine weiteren 1.18-Läufe oder Anpassungen allein dafür. Veröffentlichung 1.0.40 deklariert entsprechend HumHub ab 1.19.0. Die aktuelle Installation und der Erfolg von Funktionstests sind jeweils zu ermitteln.
 
 <!-- humhub-ai:begin -->
 Vor jeder Codeänderung: docs/ai/AKTUALISIERUNG.md lesen.
