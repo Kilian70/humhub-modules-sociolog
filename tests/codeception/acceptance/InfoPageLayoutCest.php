@@ -54,7 +54,9 @@ JS
             Assert::assertSame($storedName, \Normalizer::normalize($file->file_name, \Normalizer::FORM_C));
             $storedNames[$file->guid] = $file->file_name;
             $files[] = $file;
-            $I->waitForJS('return document.querySelectorAll("#sociolog-info-board .ProseMirror img").length===' . count($files) . ';', 15);
+            // Chrome also inserts a ProseMirror-separator IMG for the caret;
+            // count only uploaded images with a native file reference.
+            $I->waitForJS('return document.querySelectorAll("#sociolog-info-board .ProseMirror img[data-file-guid]").length===' . count($files) . ';', 15);
             // Develop asks for an accessible description immediately after upload.
             if ($I->grabMultiple('image-alt-text-modal, [data-vue-component="ImageAltTextModal"]')) {
                 $I->waitForElementVisible('#imagealttext-alt', 10);

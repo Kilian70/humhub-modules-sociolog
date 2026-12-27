@@ -34,6 +34,10 @@ FileList-Ereignis nicht rechtzeitig erkannt. Auf den bestehenden WebDriver-
 Dateiauswahlweg umgestellt; Unicode-Namen beim initialen Vergleich kanonisch
 normalisiert, danach der ursprüngliche Datenbankname bytegenau erhalten geprüft.
 Keine Schutzprüfung entfernt und kein Timeout erhöht.
+Die HTML-Artefakte belegten danach die tatsächliche Zählursache: Chrome fügt
+ein zusätzliches `img.ProseMirror-separator` ohne Dateireferenz für die
+Cursorposition ein. Die strikte Bildzählung berücksichtigt jetzt ausschliesslich
+`img[data-file-guid]`; erwartete Anzahl und Datei-/Textprüfungen unverändert.
 
 MAMP- und Datenschutzbelege im Richtext-Bericht unten. Metadaten-, Paket-,
 erneute Paketregression und GitHub-Ergebnisse werden bei Abschluss auf der
