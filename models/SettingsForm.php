@@ -739,6 +739,7 @@ class SettingsForm extends Model
                 trim((string)$this->infoBoardText), $board, 'value'
             );
             $this->infoBoardText = (string)$processedBoard['text'];
+            $board->attachReferencedUploads($this->infoBoardText);
             $settings->set('infoBoardText', $this->infoBoardText);
         }
         $settings->set('infoPageTitle', trim((string)$this->infoPageTitle));

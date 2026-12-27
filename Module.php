@@ -18,7 +18,7 @@ use humhub\modules\space\models\Space;
  * 🔹 Sociolog-Modul (Logbuch)
  * ------------------------------------------------------------
  * - Verwaltung von Grundsatzentscheiden, Regeln und Richtlinien
- * - Kompatibel mit HumHub 1.18+
+ * - Kompatibel mit HumHub 1.19+
  * - Anzeige neuer Einträge im Stream (optional)
  * - Integration mit Kalendermodul (Überprüfungstermine)
  * - Automatischer Cron-Statuslauf via CLI
@@ -33,8 +33,8 @@ class Module extends BaseModule
     public $resourcesPath = 'resources';
 
     /** 🧩 Modul-Version & Kompatibilität */
-    public string $version = '1.0.39';
-    public string $humhubMinVersion = '1.18';
+    public string $version = '1.0.40';
+    public string $humhubMinVersion = '1.19';
     
   
 // ============================================================

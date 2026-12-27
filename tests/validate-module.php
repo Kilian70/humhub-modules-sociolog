@@ -56,11 +56,11 @@ if (($composer['license'] ?? null) !== 'AGPL-3.0-or-later') {
 }
 
 if (($composer['require']['php'] ?? null) !== '>=8.2') {
-    $errors[] = 'composer.json must require PHP >=8.2 for HumHub 1.18+.';
+    $errors[] = 'composer.json must require PHP >=8.2 for HumHub 1.19+.';
 }
 
-if (($module['humhub']['minVersion'] ?? null) !== '1.18.0') {
-    $errors[] = 'The declared minimum HumHub version must remain 1.18.0.';
+if (($module['humhub']['minVersion'] ?? null) !== '1.19.0') {
+    $errors[] = 'The declared minimum HumHub version must be 1.19.0.';
 }
 
 $fallbackCron = (string)file_get_contents($root . '/run.php');

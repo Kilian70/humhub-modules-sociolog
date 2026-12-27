@@ -11,21 +11,21 @@
  
 # Sociolog – Logbuch-Modul für HumHub
 
-**Version:** 1.0.39
+**Version:** 1.0.40
 
-**Release:** 1.0.39 vom 25.12.2026.
+**Release:** 1.0.40 vom 27.12.2026 · HumHub ab 1.19.0, PHP ab 8.2.
 
-Deaktivieren erhält Beschlüsse, Bilder und Einstellungen. Die endgültige
-Datenlöschung ist ein eigener, ausdrücklich zu bestätigender Vorgang für die
-Systemadministration. Unter **Moduleinstellungen → Einrichtung prüfen** werden
-Archivkonto, Zuständigkeiten, Leserechte und der automatische Tageslauf geprüft.
+Infotafel-Bilder werden auch mit Klammern in der Bildbeschreibung dauerhaft
+zugeordnet. Das ergänzt die native HumHub-Verarbeitung für ältere Scanner;
+Dateinamenprüfung und Berechtigungen bleiben erhalten. Änderungen der
+Beschreibung und Wechsel zwischen Infotafel und Kacheln erhalten bestehende Bilder.
 
-MAMP mit HumHub **1.19.6**, PHP 8.3.30: 130 Modultests / 6’656 Assertions ohne
-Fehler, ein versionsbedingter Skip. Zusätzlich bestehen drei Browserfälle
-mit 33 Assertions für Bilderhalt, Einrichtung und Löschschutz. Weitere GitHub-Ergebnisse
+MAMP mit HumHub **1.19.6**, PHP 8.3.30: 136 Modultests / 6’875 Assertions ohne
+Fehler, ein versionsbedingter Skip. Zusätzlich bestehen zwei Infotafel-Browserfälle
+mit 75 Assertions für Sonderzeichen, Beschreibungsänderungen und Bilderhalt. Weitere GitHub-Ergebnisse
 stehen in den Release-Hinweisen.
 
-[Änderungen in 1.0.39](AENDERUNGEN-1.0.39.md) · [Update-Anleitung](UPDATE-1.0.39.md) ·
+[Änderungen in 1.0.40](AENDERUNGEN-1.0.40.md) · [Update-Anleitung](UPDATE-1.0.40.md) ·
 [Betrieb und Kurzanleitung](docs/BETRIEB.md). **Keine neue Update-Migration.**
 Die neue Deinstallationsmigration wird nur bei ausdrücklicher Deinstallation
 ausgeführt. Vor endgültiger Löschung vollständig sichern; dabei werden die
@@ -33,7 +33,7 @@ eigenen Logbuchdaten und Tabellen dauerhaft entfernt. Benutzerkonten, Spaces
 und fremde Inhalte bleiben erhalten.
 
 **Author & Maintainer:** Kilian Schmid 
-**Kompatibel mit:** HumHub 1.18+   
+**Kompatibel mit:** HumHub 1.19+
 **Lizenz:** GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)  
 
 ## Beschreibung
@@ -128,7 +128,7 @@ nicht verwendet werden, wenn die Sociolog-Einträge erhalten bleiben sollen.
 |----------|---------------|
 | **Modul-ID** | `sociolog` |
 | **Namespace** | `humhub\modules\sociolog` |
-| **Verwendete Frameworks** | Yii2 (HumHub Core 1.18+), Bootstrap 5 |
+| **Verwendete Frameworks** | Yii2 (HumHub Core 1.19+), Bootstrap 5 |
 | **Datenbanktabellen** | `sociolog_entry`, `sociolog_decision_type` |
 | **Benachrichtigungen** | `EntryCreated`, `EntryUpdated` |
 | **Views** | Formulare, Index-Ansicht, Detail-View, Admin-Seite, Notification-Views |

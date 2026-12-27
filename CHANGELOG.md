@@ -3,6 +3,13 @@
 
 Alle relevanten Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
+## [1.0.40] – 2026-12-27
+
+- Infotafel: explizite Dateiverweise mit Klammern in der Bildbeschreibung auch bei älteren HumHub-Scannern sicher eigenen Uploads zuordnen. Native Nachverarbeitung, Dateinamenprüfung und Berechtigungen bleiben erhalten; bestehende Dateien werden nicht entfernt.
+- Gezielte Browserregression für Sonderzeichen-Dateinamen, Beschreibungsänderungen vor/nach Speichern und Bilderhalt beim Layoutwechsel.
+- Aktive Prüfziele auf HumHub ab 1.19 beschränkt; historisches 1.18-API-Ziel auf Nutzerwunsch entfernt.
+- Mindestversion für diese Veröffentlichung auf HumHub 1.19.0 angehoben; PHP bleibt ab 8.2.
+
 ## [1.0.39] – 2026-12-25
 
 - Vorübergehendes Deaktivieren erhält Beschlüsse, Bilder, Dateiversionen, Berechtigungen und Einstellungen; eigene Abschaltaktion in der Einrichtungsübersicht.

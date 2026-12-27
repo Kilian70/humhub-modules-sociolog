@@ -2,14 +2,14 @@
   "id": "sociolog",
   "name": "Logbuch",
   "description": "Modul zur Dokumentation von Beschlüssen und Grundsatzentscheiden (Sociolog). Zeigt aktuelle Entscheidungen im Dashboard und sendet Benachrichtigungen bei Änderungen.",
-  "version": "1.0.39",
+  "version": "1.0.40",
 
   "namespace": "humhub\\modules\\sociolog",
   "class": "humhub\\modules\\sociolog\\Module",
   "bootstrap": true,
 
   "humhub": {
-    "minVersion": "1.18.0"
+    "minVersion": "1.19.0"
   },
 
   "isUserModule": false,
