@@ -45,8 +45,8 @@
       "local_hash": "ca71764bc8596e991d48b53cb2b7ef82eb22394c6f2ad3cd4c066136e0750afa"
     },
     "tools/humhub-ai/api_check.py": {
-      "source_hash": "8dbdca855491b7dd8145e3312cbb08e782dbf53eb18c90a18c5d80c5e4dbcdd5",
-      "local_hash": "8dbdca855491b7dd8145e3312cbb08e782dbf53eb18c90a18c5d80c5e4dbcdd5"
+      "source_hash": "3e1df226ef15b9c2424050e6d186073ce94d023dd644412e14ebff449784826c",
+      "local_hash": "3e1df226ef15b9c2424050e6d186073ce94d023dd644412e14ebff449784826c"
     },
     "tools/humhub-ai/package.py": {
       "source_hash": "461b66c60b498b86d0b94a9c2275acc9447f35d365f1ca79bebb9ae1e3b2127a",

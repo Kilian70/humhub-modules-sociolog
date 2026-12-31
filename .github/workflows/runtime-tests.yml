@@ -13,11 +13,65 @@ permissions:
   contents: read
 
 jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      commit: ${{ steps.release.outputs.commit }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Release-Ermittlung testen
+        run: python3 -m unittest discover -s .github/scripts -p test_resolve_latest_humhub.py
+      - name: Neuesten stabilen HumHub-Release ermitteln
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/resolve_latest_humhub.py
+
+  api-latest:
+    name: API-Prüfung HumHub ${{ needs.resolve.outputs.version }}
+    needs: resolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: PHP-Parser installieren
+        run: |
+          python3 -m pip install --only-binary=:all: tree-sitter==0.27.0 tree-sitter-php==0.25.2
+      - name: Neueste stabile API prüfen (nur temporäre Runner-Konfiguration)
+        env:
+          HUMHUB_VERSION: ${{ needs.resolve.outputs.version }}
+          HUMHUB_COMMIT: ${{ needs.resolve.outputs.commit }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+
+          version = os.environ['HUMHUB_VERSION']
+          commit = os.environ['HUMHUB_COMMIT']
+          if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version) or not re.fullmatch(r'[0-9a-f]{40}', commit):
+              raise SystemExit('Ungültiger ermittelter Release')
+          path = Path('.humhub-ai.json')
+          config = json.loads(path.read_text())
+          config['targets'] = [{'humhub_version': version, 'core_commit': commit}]
+          path.write_text(json.dumps(config, indent=2) + '\n')
+          PY
+          python3 tools/humhub-ai/api_check.py --root . --cores "$RUNNER_TEMP/humhub-cores" --fetch
+
   stable:
+    needs: resolve
     name: HumHub Stable
     uses: humhub/module-coding-standards/.github/workflows/codeception-master.yml@main
     with:
       module-id: sociolog
+      humhub-branch: ${{ needs.resolve.outputs.commit }}
 
   release-1195:
     name: HumHub 1.19.5
