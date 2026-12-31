@@ -204,7 +204,12 @@ def scan(root, core):
     paths = list(files(root))
     if not paths:
         raise ValueError(f'Keine PHP-Quellen in {root}')
-    symbols = {**index(paths), **core}
+    test_paths, module_paths = [], []
+    for path in paths:
+        destination = test_paths if 'tests' in path.relative_to(root).parts[:-1] else module_paths
+        destination.append(path)
+    # Test doubles can reuse module class names. Their declarations are fallback symbols.
+    symbols = {**index(test_paths), **index(module_paths), **core}
     results = set()
     for path in paths:
         tree = parse(path)

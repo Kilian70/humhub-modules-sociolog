@@ -123,14 +123,18 @@ JS
     {
         foreach ($files as $index => $file) {
             $image = '#sociolog-info-board .ProseMirror img[data-file-guid="' . $file->guid . '"]';
-            // Clear the prior floating menu before checking the next image's
-            // hit target: Develop may restore focus to that menu after closing.
+            // Move the real pointer away first. The native image plugin opens
+            // its floating menu on mouseenter; Develop's prompt can restore
+            // focus/hover near the next small image as it closes.
+            // The fixed top bar is visible even immediately after reopening
+            // settings; an editor toolbar may still be outside the viewport.
+            $I->waitForElementVisible('#topbar-first', 10);
+            $I->moveMouseOver('#topbar-first');
+            // Clear a remaining menu only after moving away so it cannot cover
+            // the next image's centre during the WebDriver hit-target check.
             $I->executeJS('document.querySelectorAll(".humhub-richtext-inline-menu").forEach(e=>e.remove());');
             $I->waitForElementVisible($image, 15);
             $this->scrollToClickable($I, $image);
-            // Leave the previous node and its floating menu before hovering the
-            // next small image; otherwise a stale menu may edit the prior node.
-            $I->moveMouseOver('#sociolog-info-board .ProseMirror-menu-insert-dropdown');
             $I->moveMouseOver($image);
             $I->waitForElementVisible('.humhub-richtext-image-edit button', 10);
             $I->click('.humhub-richtext-image-edit button');
