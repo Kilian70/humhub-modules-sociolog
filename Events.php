@@ -30,6 +30,17 @@ class Events
     {
         \humhub\modules\sociolog\components\LogbookMailSummary::register();
     }
+    /** Keep Sociolog ACLs independent of Core jobs which update visibility without save events. */
+    public static function onSpaceVisibilityJobExecute($event): void
+    {
+        $job = $event->job;
+        if (!$event->handled
+            && $job instanceof \humhub\modules\space\modules\manage\jobs\ChangeContentVisibilityJob
+            && $job->visibility === \humhub\modules\content\models\Content::VISIBILITY_PRIVATE) {
+            \humhub\modules\sociolog\services\ReadAccess::protectBeforeSpacePrivacyJob($job->contentContainerId);
+        }
+    }
+
     public static function onContentBeforeSave($event): void
     {
         $content = $event->sender;

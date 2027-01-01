@@ -3,6 +3,8 @@
 namespace humhub\modules\sociolog\services;
 
 use humhub\libs\UUID;
+use humhub\modules\activity\services\ActivityManager;
+use humhub\modules\content\services\ContentSearchService;
 use humhub\modules\content\models\Content;
 use humhub\modules\content\models\ContentContainer;
 use humhub\modules\sociolog\models\Entry;
@@ -153,15 +155,17 @@ class ReadAccess
     }
 
     /** Configure before ContentActiveRecord saves Content and sends notifications. */
-    public static function apply(Entry $entry): void
+    public static function apply(Entry $entry, bool $forcePrivateContainer = false): void
     {
         $content = $entry->content;
         $scope = ReadScope::findOne(['entry_id' => (int)$entry->id]);
         $originalId = $scope ? $scope->original_container_id : self::originalContainerId($entry);
         $original = $originalId ? ContentContainer::findOne((int)$originalId)?->getPolymorphicRelation() : null;
-        // Public content in an ALL-visible Space (or a global container) may be
-        // exposed to guests by HumHub. Use our private container in that case too.
-        if (self::mode() === self::ALL && $original instanceof Space && (int)$original->visibility !== Space::VISIBILITY_ALL) {
+        // Only registered-visible Spaces can host public Logbook content safely.
+        // Private Spaces would exclude configured non-member readers after Core jobs;
+        // guest-visible Spaces could expose attachments to anonymous visitors.
+        if (!$forcePrivateContainer && self::mode() === self::ALL && $original instanceof Space
+            && (int)$original->visibility === Space::VISIBILITY_REGISTERED_ONLY) {
             $content->setContainer($original);
             $content->hidden = $scope ? (int)$scope->original_hidden : (int)$content->hidden;
             $content->visibility = Content::VISIBILITY_PUBLIC;
@@ -180,6 +184,40 @@ class ReadAccess
         $content->setContainer($scope);
         $content->visibility = Content::VISIBILITY_PRIVATE;
         $content->hidden = 1;
+    }
+
+    /**
+     * Detach only Logbook content from a pending Space privacy bulk update.
+     * Native Content save() would rewrite edit/sort dates; update ACL fields only,
+     * then use the same activity/search hooks as Core. No user session is required.
+     */
+    public static function protectBeforeSpacePrivacyJob(int $containerId): void
+    {
+        if ($containerId <= 0) {
+            return;
+        }
+        Yii::$app->db->transaction(static function () use ($containerId): void {
+            $contents = Content::find()->where([
+                'contentcontainer_id' => $containerId,
+                'object_model' => Entry::class,
+            ]);
+            foreach ($contents->each(100) as $content) {
+                $entry = $content->getModel();
+                if (!$entry instanceof Entry) {
+                    continue;
+                }
+                $entry->populateRelation('content', $content);
+                self::apply($entry, true);
+                $attributes = $content->getDirtyAttributes(['contentcontainer_id', 'visibility', 'hidden']);
+                if ($attributes !== []) {
+                    if ($content->updateAttributes($attributes) !== 1) {
+                        throw new \RuntimeException('Could not preserve Sociolog read access before Space privacy update.');
+                    }
+                    ActivityManager::afterContentChange($content);
+                    (new ContentSearchService($content))->update();
+                }
+            }
+        });
     }
 
     /** Called inside the settings transaction; never catches partial synchronization errors. */

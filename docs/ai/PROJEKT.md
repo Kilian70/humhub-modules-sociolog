@@ -1,5 +1,14 @@
 # Sociolog: geprüfter Arbeitsstand vom 11.10.2026
 
+## Space-Privatschaltung – 01.01.2027
+
+Gezielte Kompatibilitätskorrektur auf GitHub-main `0a7b410` (1.0.40), aktuelle
+zentrale Regeln `099abf7`, offizieller 1.19.6-Core `52e49db`. PR #9041 am Stand
+`aa8aef9` zusätzlich über unveränderten Job-Methodenkörper in der bestehenden
+Testumgebung geprüft. MAMP-Suite: 144 Tests / 7828 Assertions, ein bestehender
+Skip. Keine 1.18-Tests, Coreänderungen, Migration oder Veröffentlichung.
+Details/Quellen: [Prüfbericht](SPACE-PRIVAT-2027-01-01.md).
+
 ## Gezielte Richtext-Prüfung – 27.12.2026
 
 Nutzernachtrag: nur noch ab 1.19 testen, 1.18 ist nicht mehr im Einsatz. Das

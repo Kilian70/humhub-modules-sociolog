@@ -28,6 +28,20 @@ class ReadScopeLifecycleTest extends SociologTestCase
         return $entry;
     }
 
+    public function testNativeContainerSettingsHaveModuleAndScope(): void
+    {
+        $entry = $this->entry();
+        $other = $this->entry();
+        $scope = ReadScope::findOne(['entry_id' => $entry->id]);
+        $otherScope = ReadScope::findOne(['entry_id' => $other->id]);
+        $settings = $scope->getSettings();
+        $this->assertSame('sociolog', $settings->moduleId);
+        $this->assertSame((int)$scope->contentcontainer_id, (int)$settings->contentContainer->contentcontainer_id);
+        $settings->set('syntheticContainerSetting', 'preserved');
+        $this->assertSame('preserved', $scope->getSettings()->get('syntheticContainerSetting'));
+        $this->assertNull($otherScope->getSettings()->get('syntheticContainerSetting'));
+    }
+
     public function testPermanentDeletionCleansOnlyItsOwnContainer(): void
     {
         $entry = $this->entry();
@@ -111,7 +125,7 @@ class ReadScopeLifecycleTest extends SociologTestCase
     {
         Yii::$app->getModule('sociolog')->settings->set('readerMode', 'all');
         $space = Space::findOne(2);
-        $space->updateAttributes(['visibility' => Space::VISIBILITY_NONE]);
+        $space->updateAttributes(['visibility' => Space::VISIBILITY_REGISTERED_ONLY]);
         $entry = $this->createEntry($space);
         $this->assertNull(ReadScope::findOne(['entry_id' => $entry->id]));
         $this->assertTrue($entry->hardDelete());

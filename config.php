@@ -27,6 +27,7 @@ return [
         [User::class, ActiveRecord::EVENT_BEFORE_UPDATE, [Events::class, 'onUserBeforeUpdate']],
         [\yii\queue\Queue::class, \yii\queue\Queue::EVENT_BEFORE_PUSH, [Events::class, 'onUserDeletionJobPush']],
         [\yii\queue\Queue::class, \yii\queue\Queue::EVENT_BEFORE_EXEC, [Events::class, 'onUserDeletionJobExecute']],
+        [\yii\queue\Queue::class, \yii\queue\Queue::EVENT_BEFORE_EXEC, [Events::class, 'onSpaceVisibilityJobExecute']],
         ['class' => \humhub\modules\content\models\Content::class,
             'event' => ActiveRecord::EVENT_BEFORE_INSERT, 'callback' => [Events::class, 'onContentBeforeSave']],
         ['class' => \humhub\modules\content\models\Content::class,

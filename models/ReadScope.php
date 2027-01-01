@@ -34,7 +34,7 @@ class ReadScope extends ContentContainerActiveRecord
 
     public function getSettings(): ContentContainerSettingsManager
     {
-        return new ContentContainerSettingsManager(['contentContainer' => $this]);
+        return Yii::$app->getModule('sociolog')->settings->contentContainer($this);
     }
 
     public function canAccessPrivateContent(?User $user = null)
