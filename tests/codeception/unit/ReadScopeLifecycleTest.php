@@ -111,7 +111,7 @@ class ReadScopeLifecycleTest extends SociologTestCase
     {
         Yii::$app->getModule('sociolog')->settings->set('readerMode', 'all');
         $space = Space::findOne(2);
-        $space->updateAttributes(['visibility' => Space::VISIBILITY_NONE]);
+        $space->updateAttributes(['visibility' => Space::VISIBILITY_REGISTERED_ONLY]);
         $entry = $this->createEntry($space);
         $this->assertNull(ReadScope::findOne(['entry_id' => $entry->id]));
         $this->assertTrue($entry->hardDelete());

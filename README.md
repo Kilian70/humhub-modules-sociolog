@@ -11,21 +11,22 @@
  
 # Sociolog – Logbuch-Modul für HumHub
 
-**Version:** 1.0.40
+**Version:** 1.0.41
 
-**Release:** 1.0.40 vom 27.12.2026 · HumHub ab 1.19.0, PHP ab 8.2.
+**Release:** 1.0.41 vom 01.01.2027 · HumHub ab 1.19.0, PHP ab 8.2.
 
-Infotafel-Bilder werden auch mit Klammern in der Bildbeschreibung dauerhaft
-zugeordnet. Das ergänzt die native HumHub-Verarbeitung für ältere Scanner;
-Dateinamenprüfung und Berechtigungen bleiben erhalten. Änderungen der
-Beschreibung und Wechsel zwischen Infotafel und Kacheln erhalten bestehende Bilder.
+Beim nachträglichen Privatschalten eines zuständigen Spaces bleiben die
+konfigurierten Logbuch-Leserechte erhalten, einschliesslich Kommentaren und
+Anhängen. Der Wechsel setzt kein neues Änderungsdatum am Beschluss. Die
+Anbindung funktioniert mit HumHub 1.19.6 und berücksichtigt die geplante
+Core-Änderung aus PR #9041, die Content-Speicherereignisse umgeht.
 
-MAMP mit HumHub **1.19.6**, PHP 8.3.30: 136 Modultests / 6’875 Assertions ohne
-Fehler, ein versionsbedingter Skip. Zusätzlich bestehen zwei Infotafel-Browserfälle
-mit 75 Assertions für Sonderzeichen, Beschreibungsänderungen und Bilderhalt. Weitere GitHub-Ergebnisse
-stehen in den Release-Hinweisen.
+MAMP mit HumHub **1.19.6**, PHP 8.3.30: 144 Modultests / 7’828 Assertions ohne
+Fehler, ein bestehender versionsabhängiger Skip. Die konkrete vorgeschlagene
+Job-Logik wurde zusätzlich geprüft; das ist kein vollständiger Test einer
+veröffentlichten HumHub-Version 1.19.7. GitHub-Ergebnisse stehen im Release.
 
-[Änderungen in 1.0.40](AENDERUNGEN-1.0.40.md) · [Update-Anleitung](UPDATE-1.0.40.md) ·
+[Änderungen in 1.0.41](AENDERUNGEN-1.0.41.md) · [Update-Anleitung](UPDATE-1.0.41.md) ·
 [Betrieb und Kurzanleitung](docs/BETRIEB.md). **Keine neue Update-Migration.**
 Die neue Deinstallationsmigration wird nur bei ausdrücklicher Deinstallation
 ausgeführt. Vor endgültiger Löschung vollständig sichern; dabei werden die

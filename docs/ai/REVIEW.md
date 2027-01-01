@@ -1,5 +1,40 @@
 # Prüfbericht
 
+## Veröffentlichungsauftrag 1.0.41 – 01.01.2027
+
+Nutzerauftrag nach erfolgreicher MAMP-Prüfung: auf GitHub hochladen und neue
+Version veröffentlichen. Commit, PR, Übernahme in main und reguläres privates
+Release ausdrücklich autorisiert; kein Produktivdeployment oder Marketplace.
+GitHub-Basis weiterhin `0a7b410`, aktuelle zentrale Regeln `099abf7` erneut
+verglichen. Quellen/Verständnis aus dem unmittelbar vorherigen Prüfauftrag
+bleiben gültig: nur Version, Changelog, README und Updateanleitung ergänzt;
+keine zusätzliche Laufzeitlogik oder Migration. Versionsnummer 1.0.41,
+Mindestversion unverändert 1.19.0, PHP ab 8.2. Installationspaket mit dem
+vorgesehenen Paketwerkzeug bauen, Bytegleichheit zum MAMP-Modul nachweisen,
+gezielte Paketregression und GitHub-Prüfungen vor Freigabe abschliessen.
+Erneute Regression mit dem tatsächlichen Installationspaket unter MAMP/1.19.6:
+8 Tests / 953 Assertions erfolgreich. Alle 162 Paketdateien bytegleich mit
+der installierten Modulkopie. Paket-SHA256:
+`cb5e10b9af76beb37d9bd8ef5f3f42fb1679b267d62b88102b53e783dcb090d6`.
+API-Abgleich am offiziellen 1.19.6: 162 PHP-Dateien, 44 nachvollzogene Hinweise,
+keine METHOD/CONST/PARSE-Fehler; Basis und Metadaten erfolgreich.
+Frühere Aussagen «kein Release» unten beziehen sich auf den Prüfauftrag.
+
+
+## Space nachträglich privat stellen – 01.01.2027
+
+Nutzerauftrag: Sonderfall zu HumHub PR #9041 in MAMP prüfen und bei Bedarf
+unter Erhalt der HumHub-1.19.6-Unterstützung korrigieren. Basis GitHub-main
+`0a7b410`, aktuelle zentrale Regeln `099abf7` verglichen. Vorher Rechteverlust
+mit dem vorgeschlagenen Job und Datumsänderung beim bisherigen Job reproduziert.
+Gezielter Queue-Handler schützt die eigenen Inhalte über vorhandene ReadScopes;
+native Jobs, Aktivitäten-/Suchaktualisierung und fremde Inhalte bleiben erhalten.
+Neue/Bearbeitete Einträge in privaten Spaces ebenfalls geschützt. Keine Migration,
+Versionsanhebung, Coreänderung oder Veröffentlichung. Vollständige MAMP-Suite
+unter HumHub 1.19.6/PHP 8.3.30: 144 Tests / 7828 Assertions, ein bestehender Skip.
+Quellen, Vorabnachweis, Rollen-/Download-/Kommentar- und Rückrolltests sowie
+Grenzen: [Prüfbericht](SPACE-PRIVAT-2027-01-01.md).
+
 ## Veröffentlichung 1.0.40 – 27.12.2026
 
 Nutzerauftrag nach Abschluss der Richtext-Prüfung: auf GitHub hochladen und
