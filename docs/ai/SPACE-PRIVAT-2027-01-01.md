@@ -1,5 +1,18 @@
 # Logbuch: Space nachträglich privat stellen – 01.01.2027
 
+## Ergänzung der Veröffentlichungsprüfung 1.0.41
+
+Die neue Develop-Kommentarprüfung deckte zusätzlich einen schon vorhandenen
+Fehler in ReadScope::getSettings auf: fehlende Modulkennung. Auf HumHubs
+native `module->settings->contentContainer($this)`-Anbindung umgestellt.
+Ein gezielter Test reproduzierte den Fehler auch mit 1.19.6 und prüft nach der
+Korrektur Modulkennung sowie getrennte Einstellungen zweier Einträge.
+Abschliessende MAMP-Gesamtsuite mit beiden Korrekturen: **145 Tests / 7840
+Assertions, ein bestehender Skip**, erfolgreich. Die 144 Tests weiter unten
+bezeichnen den vorherigen Prüfstand. Veröffentlichung nun ausdrücklich
+beauftragt; frühere Aussagen «kein Commit/Release» beziehen sich auf den
+abgeschlossenen ursprünglichen Prüfauftrag. Quellen und Verlauf in REVIEW.md.
+
 ## Ergebnis und Einordnung
 
 Der Verdacht ist in der gemeinsamen MAMP-Umgebung bestätigt. Modulbasis ist

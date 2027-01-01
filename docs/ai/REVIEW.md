@@ -1,5 +1,26 @@
 # Prüfbericht
 
+## Ergänzung aus der Release-Prüfung – 01.01.2027
+
+Erster PR-36-Lauf `53119000992`: alle elf Stable-/1.19.5-/1.19.6-Kombinationen
+bestanden. Develop meldet sechs Fehler im neuen Kommentarzugriffstest:
+`ReadScope::getSettings()` erstellt bisher einen ContentContainerSettingsManager
+ohne moduleId. Develop fragt beim Ermitteln von canComment die Container-
+Blockliste ab und erreicht damit erstmals diesen Pfad. Keine Assertion entfernt.
+Der gezielte neue Container-Einstellungstest reproduziert denselben Fehler auch
+unter MAMP/HumHub 1.19.6. Korrektur nach nativem Space-Muster:
+`module->settings->contentContainer($this)`. Die Modulkennung wird übernommen,
+Einstellungen bleiben pro ReadScope getrennt. Offizielle 1.19.6-Quellen
+SettingsManager::contentContainer, BaseSettingsManager::init und Space::getSettings
+sowie Develop ContentContainerActiveRecord/Comment::Module am Commit `6ab09a9`
+gelesen. Vor der Änderung im Chat erklärt. Vollständige MAMP-Wiederholung erfolgreich: **145 Tests / 7840 Assertions**,
+ein bestehender Skip. Native Container-Einstellungstrennung und alle bisherigen
+Zugriffsfälle bestanden; API-Prüfung weiterhin ohne METHOD/CONST/PARSE-Fehler.
+Neue GitHub-Prüfung folgt vor Veröffentlichung. Paket wird neu gebaut; die
+frühere Prüfsumme unten dokumentiert den ersten Entwurf und gilt nicht für
+das endgültige Releasepaket.
+Endgültiger Paket-SHA256: `a0cd8b4d82580ff0615b7b096a98eb782d9a3945c8678cf94ea1100fb5022e97`.
+
 ## Veröffentlichungsauftrag 1.0.41 – 01.01.2027
 
 Nutzerauftrag nach erfolgreicher MAMP-Prüfung: auf GitHub hochladen und neue

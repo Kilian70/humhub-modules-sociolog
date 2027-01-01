@@ -21,7 +21,7 @@ Anhängen. Der Wechsel setzt kein neues Änderungsdatum am Beschluss. Die
 Anbindung funktioniert mit HumHub 1.19.6 und berücksichtigt die geplante
 Core-Änderung aus PR #9041, die Content-Speicherereignisse umgeht.
 
-MAMP mit HumHub **1.19.6**, PHP 8.3.30: 144 Modultests / 7’828 Assertions ohne
+MAMP mit HumHub **1.19.6**, PHP 8.3.30: 145 Modultests / 7’840 Assertions ohne
 Fehler, ein bestehender versionsabhängiger Skip. Die konkrete vorgeschlagene
 Job-Logik wurde zusätzlich geprüft; das ist kein vollständiger Test einer
 veröffentlichten HumHub-Version 1.19.7. GitHub-Ergebnisse stehen im Release.

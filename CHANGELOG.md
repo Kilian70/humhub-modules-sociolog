@@ -5,6 +5,8 @@ Alle relevanten Änderungen an diesem Projekt werden in dieser Datei dokumentier
 
 ## [1.0.41] – 2027-01-01
 
+- Native Einstellungen des geschützten Logbuch-Containers mit korrekter Modulkennung initialisieren; verhindert den Fehler beim Kommentarzugriff im Entwicklungskern.
+
 - Leserechte und Änderungsdatum von Logbucheinträgen beim nachträglichen Privatschalten eines Spaces erhalten, auch wenn HumHub die Sichtbarkeit ohne Content-Speicherereignisse ändert (PR #9041). Native Queue-Anbindung und vorhandene Logbuch-Container; keine neue Migration.
 - Regressionen für Mitglieder, Nichtmitglieder, Gäste, Kommentar-/Eintragsanhänge, Bearbeitung und wiederholte Jobs unter HumHub 1.19.6 ergänzt.
 

@@ -11,13 +11,16 @@
   der Logbucheinträge nicht. Eine echte spätere Bearbeitung aktualisiert das
   Änderungsdatum weiterhin regulär. Wiederholte Jobs bleiben unproblematisch;
   ein Fehler beim Rechteschutz bricht die Verarbeitung ab.
+- Geschützte Logbuch-Container verwenden die native Einstellungsverwaltung mit
+  korrekter Modulkennung. Das verhindert einen Fehler beim Kommentarzugriff
+  im Entwicklungskern; die Einstellungstrennung wird auch auf 1.19.6 geprüft.
 - Neue und erneut bearbeitete Einträge in privaten Spaces erhalten ebenfalls
   einen geschützten Logbuch-Container. Sie folgen dessen bisherigem Verhalten
   ausserhalb des normalen Space-Streams; die globale Logbuch-Ansicht bleibt
   für die eingestellten Leser zugänglich. Gäste erhalten keinen neuen Zugriff.
 
-MAMP/HumHub 1.19.6, PHP 8.3.30: vollständige technische Suite mit 144 Tests,
-7 828 Assertions und einem bestehenden versionsabhängigen Skip erfolgreich.
+MAMP/HumHub 1.19.6, PHP 8.3.30: vollständige technische Suite mit 145 Tests,
+7 840 Assertions und einem bestehenden versionsabhängigen Skip erfolgreich.
 Mitglieder, Nichtmitglieder, Gäste, direkte Detail-/Kommentar-/Downloadaktionen,
 Dateierhalt, Wiederholung und Fehlerabbruch sind abgedeckt. Die konkrete
 Job-Logik des offenen HumHub-PR #9041 wurde zusätzlich verglichen. Dies ist
