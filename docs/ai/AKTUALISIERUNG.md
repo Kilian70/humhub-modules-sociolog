@@ -71,8 +71,14 @@ Umbenennungen oder Vue-Umbauten aus einem Metadatenvergleich ableiten.
 
 ## 3. Bestehende Module erfassen
 
-`modules/registry.json` enthält die am 07.12.2026 über GitHub gefundenen
-Modul-Repositories samt Modul-ID und beobachteter `module.json`-Version.
+`modules/registry.json` enthält die über GitHub erfassten Modul-Repositories
+samt Modul-ID und beobachteter `module.json`-Version. Der letzte vollständige
+Abgleich vom 02.01.2027 umfasst 22 Repositories und 19 Module. Je Modul stehen
+`observed_on`, `default_branch`, `observed_commit` und `source_url` für Datum,
+Standardbranch, vollständigen Quell-Commit und Commit-Permalink auf `module.json`.
+`supported_humhub` übernimmt die deklarierte `humhub`-Sektion einschliesslich
+Versionsgrenzen und Modulabhängigkeiten. Alte 1.18-Deklarationen sind Quellenwerte,
+keine erneute Pflegezusage. Mindest- und Höchstversion nicht pauschal erweitern.
 Das ist weder die installierte Version noch ein Testnachweis. Die Felder
 `features` (beispielsweise `notifications`, `files`, `auth`, `activities`, `vue`)
 sind zunächst `null`: noch nicht im Modulcode geprüft.
@@ -83,6 +89,17 @@ Begründung. Neue Module über ihren tatsächlich gelesenen Repository-Pfad erg�
 Ein Repository ohne `module.json` wird nicht allein aufgrund seines Namens als
 installierbares Modul eingetragen. Lokale Pfade, Zugangsdaten und Tokens gehören
 nicht ins zentrale Verzeichnis.
+
+Die bestehende ChatGPT-Wochenprüfung führt künftig den
+[automatischen Registry-Abgleich HH-REGISTRY-001](https://github.com/Kilian70/humhub-ai-dev/blob/main/docs/WOCHENPRUEFUNG-MODULVERZEICHNIS.md)
+aus. Sie erkennt neue Module und geänderte Metadaten unabhängig von neuen
+HumHub-Releases und bereitet JSON/Diff zur separaten Freigabe vor. GitHub bleibt
+lesend; fehlender Zugriff führt nicht zum Entfernen bisheriger Einträge.
+Manuelle Zusatzfelder und fachliche Prüfstände bleiben erhalten. Die gemeinsame
+Befundhistorie dient dem Abgleich, damit bekannte ausstehende Vorschläge nicht
+erneut gemeldet werden.
+Reine Prüfzeitpunkt-/Commitwechsel ohne Metadatenänderung werden still protokolliert.
+Der GitHub-Quellenmonitor aktualisiert die Registry weiterhin nicht selbst.
 
 ```sh
 python3 tools/updates.py --validate-central --root .

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_commit": "35c2dce367473d6e913413a8c00a22815a246467",
+  "source_commit": "d7b30ebc3d7f9f87173fc14295c5c1d0187bb725",
   "synced_on": "2027-01-02",
   "managed_hook_hash": "7a535b211fd15057f1d5fda2bfc06014e885b247aa4ca51fa778a10654154a1e",
   "files": {
@@ -29,8 +29,8 @@
       "local_hash": "e7eb952256d0bbaeef590db85cc95a9a4bbe65c7504ce08c0e71b8991686a1e9"
     },
     "docs/ai/AKTUALISIERUNG.md": {
-      "source_hash": "2b0e04544f0a440f9905219bb2918b8679314ab7935eb11b30ee0e937c0b4a2d",
-      "local_hash": "2b0e04544f0a440f9905219bb2918b8679314ab7935eb11b30ee0e937c0b4a2d"
+      "source_hash": "a3f50e52e7c0f55be31001dd3013364804d4d2928386674f8af77d4fae9d3f26",
+      "local_hash": "a3f50e52e7c0f55be31001dd3013364804d4d2928386674f8af77d4fae9d3f26"
     },
     "docs/ai/changes.json": {
       "source_hash": "c8796e2737545e00827189184da48f57aaf140f0ec9e182919ccebd3c34f1227",
