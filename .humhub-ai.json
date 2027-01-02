@@ -14,8 +14,8 @@
   ],
   "framework": {
     "repository": "Kilian70/humhub-ai-dev",
-    "commit": "353b67e65ad5b8ff1f69e4a91d66463baf51150d",
-    "provenance": "manually-supplied",
-    "bundle_digest": "2f2d9a6adceb4d0a4495bcf0498c4180e0bd14248d38d9368b64452a694a5c60"
+    "commit": "35c2dce367473d6e913413a8c00a22815a246467",
+    "provenance": "git-clean",
+    "bundle_digest": "051a6220c99b1ca98f9dd3edb3fb53a013bba121ae10af19412b10d6e56c5c1a"
   }
 }

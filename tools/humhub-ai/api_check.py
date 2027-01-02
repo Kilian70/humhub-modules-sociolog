@@ -75,35 +75,115 @@ def parse(path):
     return PARSER.parse(path.read_bytes()).root_node
 
 
-def index(paths):
+def guard_call(node, function):
+    """Recognise only an exact, positive builtin call in an if/elseif condition."""
+    condition = node.child_by_field_name('condition')
+    if not condition or condition.type != 'parenthesized_expression':
+        return None
+    children = condition.named_children
+    if len(children) != 1 or children[0].type != 'function_call_expression':
+        return None
+    call = children[0]
+    if text(call.child_by_field_name('function')).lower() not in (function, '\\' + function):
+        return None
+    args = call.child_by_field_name('arguments')
+    if not args or any(n.type != 'argument' or len(n.named_children) != 1 for n in args.named_children):
+        return None
+    return [a.named_children[0] for a in args.named_children]
+
+
+def class_guard(node, ns, aliases):
+    args = guard_call(node, 'class_exists')
+    if not args or len(args) != 1 or args[0].type != 'class_constant_access_expression':
+        return None
+    parts = args[0].named_children
+    if len(parts) != 2 or parts[0].type not in NAMES or text(parts[1]).lower() != 'class':
+        return None
+    return resolve(text(parts[0]), ns, aliases)
+
+
+def local_declaration_types(paths):
+    """Collect independent declaration evidence before choosing any if branch."""
+    types = {}
+    for path in paths:
+        for outer, ns, _ in scopes(parse(path).named_children):
+            if outer.type in TYPES:
+                name = resolve(text(outer.child_by_field_name('name')), ns, {})
+                types[name.lower()] = outer.type
+            else:
+                # A runtime declaration is neither proof of presence nor of
+                # absence. Never use a selected branch to prove its own guard.
+                for node in walk(outer):
+                    if node.type in TYPES:
+                        name = resolve(text(node.child_by_field_name('name')), ns, {})
+                        types.setdefault(name.lower(), None)
+    return types
+
+
+def class_presence(name, core, local_types):
+    """Use known declarations before inferring absence from a core namespace."""
+    if not name or not name.lower().startswith('humhub\\'):
+        return None
+    key = name.lower()
+    if key in core:
+        return core[key][4] in ('class_declaration', 'enum_declaration')
+    if key in local_types:
+        kind = local_types[key]
+        return None if kind is None else kind in ('class_declaration', 'enum_declaration')
+    namespace = key.rpartition('\\')[0]
+    if any(symbol.rpartition('\\')[0] == namespace for symbol in core):
+        return False
+    return None
+
+
+def if_declarations(node, ns, aliases, core, local_types):
+    if node.type in TYPES:
+        yield node
+    elif node.type == 'if_statement' and core is not None:
+        # Only exact two-way class-existence branches. Do not flatten unknown,
+        # complex or nested runtime declarations into a last-wins symbol.
+        alternatives = [c for c in node.named_children if c.type in ('else_clause', 'else_if_clause')]
+        if len(alternatives) != 1 or alternatives[0].type != 'else_clause':
+            return
+        present = class_presence(class_guard(node, ns, aliases), core, local_types)
+        if present is None:
+            return
+        selected = node if present else alternatives[0]
+        body = selected.child_by_field_name('body')
+        if body:
+            for child in (body.named_children if body.type == 'compound_statement' else [body]):
+                if child.type in TYPES:
+                    yield child
+
+
+def index(paths, core=None, local_types=None):
     symbols = {}
     for path in paths:
-        for node, ns, aliases in scopes(parse(path).named_children):
-            if node.type not in TYPES:
-                continue
-            name = resolve(text(node.child_by_field_name('name')), ns, {})
-            parents, members = [], {}
-            body = node.child_by_field_name('body')
-            if not body:
-                continue
-            for item in node.named_children + body.named_children:
-                if item.type in ('base_clause', 'class_interface_clause', 'use_declaration'):
-                    parents.extend(resolve(text(n), ns, aliases).lower()
-                                   for n in item.named_children if n.type in NAMES)
-                elif item.type == 'method_declaration':
-                    members[text(item.child_by_field_name('name')).lower() + '()'] = deprecated(item)
-                elif item.type == 'const_declaration':
-                    for child in item.named_children:
-                        if child.type == 'const_element':
-                            members[text(child.named_children[0])] = deprecated(item)
-                elif item.type == 'enum_case':
-                    members[text(item.child_by_field_name('name'))] = deprecated(item)
-            mixins = []
-            doc = node.prev_named_sibling
-            if doc and doc.type == 'comment':
-                mixins = [resolve(m, ns, aliases).lower()
-                          for m in re.findall(r'@mixin\s+([\\\w]+)', text(doc))]
-            symbols[name.lower()] = (parents, members, deprecated(node), mixins)
+        for outer, ns, aliases in scopes(parse(path).named_children):
+            for node in if_declarations(outer, ns, aliases, core, local_types or {}):
+                name = resolve(text(node.child_by_field_name('name')), ns, {})
+                parents, members = [], {}
+                body = node.child_by_field_name('body')
+                if not body:
+                    continue
+                for item in node.named_children + body.named_children:
+                    if item.type in ('base_clause', 'class_interface_clause', 'use_declaration'):
+                        parents.extend(resolve(text(n), ns, aliases).lower()
+                                       for n in item.named_children if n.type in NAMES)
+                    elif item.type == 'method_declaration':
+                        members[text(item.child_by_field_name('name')).lower() + '()'] = deprecated(item)
+                    elif item.type == 'const_declaration':
+                        for child in item.named_children:
+                            if child.type == 'const_element':
+                                members[text(child.named_children[0])] = deprecated(item)
+                    elif item.type == 'enum_case':
+                        members[text(item.child_by_field_name('name'))] = deprecated(item)
+                mixins = []
+                doc = node.prev_named_sibling
+                if doc and doc.type == 'comment':
+                    mixins = [resolve(m, ns, aliases).lower()
+                              for m in re.findall(r'@mixin\s+([\\\w]+)', text(doc))]
+                symbols[name.lower()] = (parents, members, deprecated(node), mixins, node.type)
     return symbols
 
 
@@ -139,7 +219,7 @@ def lookup(symbols, name, member):
         if cls not in symbols:
             incomplete = True
             continue
-        parents, members, _, mixins = symbols[cls]
+        parents, members, _, mixins, _ = symbols[cls]
         if wanted.endswith('()'):
             pending.extend(mixins)
         if wanted in members:
@@ -200,6 +280,56 @@ def guarded_constant(ref, raw, member):
     return False
 
 
+def guarded_class_branch(ref, ns, aliases, core, local_types, kind, name, member):
+    """Keep findings in statically inactive exact class branches as conditional."""
+    node = ref
+    while node.parent is not None:
+        parent = node.parent
+        if parent.type in ('if_statement', 'else_if_clause'):
+            guard = class_guard(parent, ns, aliases)
+            if guard:
+                # A missing ::class operand of the existence probe itself is
+                # intentional, not a missing class instantiation.
+                if (node == parent.child_by_field_name('condition') and
+                        kind == 'CLASS' and not member and guard.lower() == name.lower() and
+                        ref.type == 'class_constant_access_expression'):
+                    return True
+                present = class_presence(guard, core, local_types)
+                if node == parent.child_by_field_name('body') and present is False:
+                    return True
+                alternatives = [c for c in parent.named_children
+                                if c.type in ('else_clause', 'else_if_clause')]
+                if len(alternatives) == 1 and node == alternatives[0] and node.type == 'else_clause' and present is True:
+                    return True
+        node = parent
+    return False
+
+
+def guarded_method(ref, member):
+    """An immediate call of the exact method on the exact checked variable."""
+    if ref.type not in ('member_call_expression', 'nullsafe_member_call_expression'):
+        return False
+    obj = ref.child_by_field_name('object')
+    if not obj or obj.type != 'variable_name':
+        return False
+    body = ref.parent
+    if body is None or body.type != 'expression_statement' or body.named_children != [ref]:
+        return False
+    parent = body.parent
+    if parent and parent.type == 'compound_statement':
+        if [c for c in parent.named_children if c.type != 'comment'] != [body]:
+            return False
+        body, parent = parent, parent.parent
+    if not parent or parent.type not in ('if_statement', 'else_if_clause') or parent.child_by_field_name('body') != body:
+        return False
+    args = guard_call(parent, 'method_exists')
+    if not args or len(args) != 2 or text(args[0]) != text(obj):
+        return False
+    literal = text(args[1])
+    return bool(re.fullmatch(r"""['"][A-Za-z_][A-Za-z_0-9]*['"]""", literal)
+                and literal[0] == literal[-1] and literal[1:-1].lower() + '()' == member.lower())
+
+
 def scan(root, core):
     paths = list(files(root))
     if not paths:
@@ -208,12 +338,19 @@ def scan(root, core):
     for path in paths:
         destination = test_paths if 'tests' in path.relative_to(root).parts[:-1] else module_paths
         destination.append(path)
-    # Test doubles can reuse module class names. Their declarations are fallback symbols.
-    symbols = {**index(test_paths), **index(module_paths), **core}
+    # Decide presence from independent declarations, with the same priority as
+    # symbol lookup (core > module > test). Test-only evidence must not select
+    # a production branch.
+    module_types = local_declaration_types(module_paths)
+    test_types = {**local_declaration_types(test_paths), **module_types}
+    symbols = {**index(test_paths, core, test_types),
+               **index(module_paths, core, module_types), **core}
+    test_paths = set(test_paths)
     results = set()
     for path in paths:
         tree = parse(path)
         source = str(path.relative_to(root))
+        local_types = test_types if path in test_paths else module_types
         if tree.has_error:
             results.add((source, 1, 'PARSE', 'PHP nur teilweise lesbar'))
         variables = {}
@@ -225,7 +362,10 @@ def scan(root, core):
                 if not name.lower().startswith('humhub\\'):
                     continue
                 kind = lookup(symbols, name, member)
-                if kind == 'CONST' and guarded_constant(ref, raw, member):
+                if (kind == 'CONST' and guarded_constant(ref, raw, member)
+                        or kind in ('CLASS', 'CONST', 'METHOD', 'UNRESOLVED') and
+                        guarded_class_branch(ref, ns, aliases, core, local_types, kind, name, member)
+                        or kind == 'METHOD' and guarded_method(ref, member)):
                     kind = 'CONDITIONAL'
                 if kind:
                     results.add((source, ref.start_point.row + 1, kind, name + ('::' + member if member else '')))

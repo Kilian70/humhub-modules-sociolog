@@ -1,5 +1,23 @@
 # Offizielle Quellen und Versionsbezug
 
+## Empfehlung zu historischen Klassennamen: PR #9012
+
+Gelesen wurden [PR-Metadaten und Beschreibung](https://github.com/humhub/humhub/pull/9012),
+die beiden geänderten Dateien (`rector.php`, `CHANGELOG.md`) und
+[`rector.php` am Merge-Commit](https://github.com/humhub/humhub/blob/a7984168f62a7c2e2a88616d806b20373fcfe3c1/rector.php).
+Laut GitHub am 26.12.2026 nach `develop` übernommen; Merge-Commit
+`a7984168f62a7c2e2a88616d806b20373fcfe3c1`, Rector-Datei-Blob
+`018731cda3344870e64ec46e21e793ecbcf0bcb5`.
+
+Die Konfiguration nimmt die angegebenen Kern- und Kernmodul-Migrationspfade von
+`StringClassNameToClassConstantRector` aus. Die Begründung ist, historische
+Datenbankwerte bei späteren Klassenumbenennungen nicht unbeabsichtigt zu ändern.
+Der Changelog führt dies unter dem unveröffentlichten 1.20-Entwicklungsstand;
+der PR bezeichnet die Änderung als nicht breaking und ohne Anwendungscodeänderung.
+Das belegt weder eine Rückübernahme in 1.19.6 noch die Notwendigkeit einer
+Modulanpassung. Im Framework deshalb als freiwillige Empfehlung dokumentiert.
+Die Bedeutung jedes Werts und eigene Rector-Pfade müssen am Modul geprüft werden.
+
 ## HumHub 1.19.6: Quellenstand 18.12.2026
 
 Gelesen: [offizielles Release v1.19.6](https://github.com/humhub/humhub/releases/tag/v1.19.6)

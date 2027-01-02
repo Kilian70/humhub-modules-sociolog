@@ -304,6 +304,53 @@ Empfohlenes Befundformat:
 | Einstufung | Zielversion | Datei:Zeile und Modul-Commit | Auswirkung | Offizielle Quelle am Kern-Commit | Beleg / nötiger Test |
 |---|---|---|---|---|---|
 
+## Freiwillige Empfehlung: historische Klassennamen in Migrationen
+
+Quelle: [HumHub PR #9012](https://github.com/humhub/humhub/pull/9012), laut
+GitHub am 26.12.2026 nach `develop` übernommen; Merge-Commit
+`a7984168f62a7c2e2a88616d806b20373fcfe3c1`. Die Änderung ergänzt in
+[`rector.php`](https://github.com/humhub/humhub/blob/a7984168f62a7c2e2a88616d806b20373fcfe3c1/rector.php)
+eine Ausnahme für `StringClassNameToClassConstantRector` in den angegebenen
+Kern- und Kernmodul-Migrationsverzeichnissen. Sie ändert keinen Anwendungscode
+und ist keine zwingende Anpassung an eine neue HumHub-Version.
+
+Bei neuen Migrationen oder bei ohnehin beauftragter Pflege der automatischen
+Refactoring-Konfiguration unterscheiden:
+
+- **Historischer Datenwert:** Der Klassenname bezeichnet einen bewusst
+  festgehaltenen alten beziehungsweise damaligen Datenbankwert, etwa beim
+  Umschreiben polymorpher Datensätze. Diesen Namen als feste Zeichenkette
+  erhalten; die Klasse muss heute nicht mehr existieren. Automatische
+  Umwandlung in `::class` und spätere Umbenennungen dürfen den Wert nicht
+  unbeabsichtigt verändern. Nicht die `::class`-Schreibweise an sich, sondern
+  die spätere Veränderung des referenzierten Symbols kann den historischen
+  Wert bei einem Refactoring verschieben.
+- **Ausführbarer Code:** Vererbung von der Migrationsklasse, `new`, statische
+  Methodenaufrufe und andere tatsächlich benötigte APIs weiterhin am Zielkern
+  prüfen. Solche Referenzen nicht pauschal in Zeichenketten umwandeln.
+- **Rector-Nutzung:** Wenn diese Regel im Modul aktiv ist, für die eigenen
+  Migrationspfade eine passende gezielte Ausnahme prüfen. Die HumHub-Kernpfade
+  nicht blind kopieren und nicht sämtliche Migrationsprüfungen deaktivieren.
+  Auch andere Umbenennungswerkzeuge und ihre Diffs auf Änderungen historischer
+  Werte kontrollieren. Ohne entsprechende Werkzeuge muss nichts nachinstalliert
+  werden.
+- **Bestand und Tests:** Veröffentlichte Migrationen nicht allein für diese
+  Verbesserung rückwirkend ändern. Einen nachgewiesenen Defekt gesondert
+  behandeln; erforderliche Datenkorrekturen über eine neue Migration planen.
+  Bei tatsächlichen Änderungen Neuinstallation und Upgrade mit repräsentativen
+  historischen Testdaten in der gemeinsamen isolierten Umgebung prüfen.
+
+Ein Klassenname als historischer String ist kein Beleg für eine fehlende API.
+Umgekehrt muss ein String, der tatsächlich dynamisch Code aufruft, auf seine
+Laufzeitabhängigkeit geprüft werden. Der API-Prüfer wertet Strings nicht
+vollständig aus; diese Empfehlung ist keine automatische Prüfung historischer
+Werte. Fundstellen nach tatsächlicher Bedeutung beurteilen, nicht nur nach
+Dateiname oder `::class`-Treffer.
+
+Dies ist eine freiwillige Wartbarkeitsverbesserung. Aus ihr allein keine
+Fehlermeldung, Freigabesperre oder höhere Modul-/HumHub-Mindestversion ableiten.
+Es wird dafür keine neue verpflichtende Änderungskennung im Katalog angelegt.
+
 ## Beauftragte Korrekturen
 
 - Bestätigte Fehler gezielt korrigieren; bisherige Unterstützung, Daten und
@@ -384,13 +431,31 @@ Aufrufe, Klassenkonstanten und einfache Methodenaufrufe auf typisierten
 Parametern oder direkt mit new erzeugten Objekten. Er folgt Vererbung, Traits
 und einfachen PHPDoc-Mixins. Er prüft weder sämtliche dynamischen Typen,
 Strings oder Callbacks noch Signaturen und Sichtbarkeit. Kein vollständiger
-Kontrollfluss, keine Auswertung von Versionsbedingungen. PHP-Dateien in vendor,
+Kontrollfluss; nur die unten beschriebenen, exakt erkannten Bedingungen. PHP-Dateien in vendor,
 resources, messages, references, runtime und node_modules sind ausgenommen.
 
 Je Zielversion Commit, Befund, getesteten Zweig und Ergebnis in docs/ai/REVIEW.md
 festhalten. Mit mehreren Rollen testen und auch bei sichtbarem Erfolg das
 HumHub-Fehlerprotokoll prüfen.
 
-HH-API-CONDITIONAL meldet fehlende Konstanten im positiven Zweig einer
-passenden Prüfung mit `if (defined(Klasse::class . "::NAME"))` als Hinweis.
-Die Funktion des alternativen Pfads separat testen.
+HH-API-CONDITIONAL meldet fehlende Symbole weiterhin als prüfpflichtige,
+nicht blockierende Hinweise, wenn eine exakt passende Schutzbedingung erkannt
+wird:
+- Fehlende Konstanten im positiven Zweig von `if (defined(Klasse::class . "::NAME"))`.
+- Einfache positive `class_exists(Klasse::class)`-Bedingungen: Der Existenztest
+  selbst und laut eingelesenen Deklarationen inaktive Zweige werden als bedingt
+  eingeordnet. Unbedingte Moduldeklarationen werden vor der Annahme berücksichtigt,
+  dass eine Klasse in einem bekannten Kern-Namespace fehlt. Der Zielkern hat
+  Vorrang; Testdeklarationen gelten nur als zusätzliche Evidenz in Testdateien.
+  Bei direkt bedingten Klassendeklarationen mit genau einem else-Zweig wird nur
+  der eindeutig passende Zweig indiziert. Rein bedingte lokale Deklarationen
+  und fehlende Klassen in nicht indizierten Namespaces lassen die Zweigauswahl
+  offen. Klassen, Interfaces, Traits und Enums werden unterschieden.
+- Ein unmittelbar im positiven Zweig von `method_exists($objekt, 'methode')`
+  ausgeführter Aufruf derselben Methode auf derselben Variablen (auch elseif).
+  Andere Methoden, andere Variablen, komplexe Bedingungen und weitere
+  Anweisungen im Zweig erhalten keine solche Ausnahme.
+
+Dynamische Autoload-/Alias- und Datenbankschemabedingungen werden nicht
+ausgewertet. Das Ergebnis ist ein statischer Hinweis, kein Beweis über eine
+Laufzeitverzweigung; aktive und alternative Pfade separat testen.
