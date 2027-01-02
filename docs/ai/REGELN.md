@@ -201,6 +201,12 @@ einen Komplettumbau oder neue Frontend-Abhängigkeiten nicht pauschal verlangen.
 - HumHub-Migrationsklasse der Zielversion und vorhandene sichere Helfer prüfen.
 - Neuinstallation und Update einer bestehenden Datenbank testen, inklusive Daten.
 - Bereits veröffentlichte Migrationen nicht rückwirkend ändern.
+- Für neue Migrationen die freiwillige Empfehlung zu historischen Klassennamen
+  in `PRUEFUNG.md` berücksichtigen: absichtlich festgehaltene Datenbankwerte als
+  feste Zeichenketten vor automatischer Umwandlung in `::class` schützen.
+  Tatsächlich ausgeführte Klassenaufrufe davon unterscheiden. Keine pauschale
+  Ersetzung bestehender `::class`-Referenzen und keine rückwirkende Umschreibung
+  veröffentlichter Migrationen. Die Empfehlung allein begründet keinen Fehler.
 - Datenverlust, Fremdschlüssel, Indizes und Tabellenpräfixe beachten. Transaktionen
   garantieren bei manchen DDL-Operationen keinen vollständigen Rollback.
 - Für irreversible Änderungen einen Wiederherstellungsplan nennen. Ein Code-Downgrade

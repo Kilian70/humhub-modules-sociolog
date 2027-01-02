@@ -392,6 +392,27 @@
       ]
     },
     {
+      "id": "HH-SPACE-VISIBILITY-9041",
+      "title": "Eigene Leserechte beim Wechsel eines öffentlichen Space auf privat prüfen",
+      "classification": "development",
+      "source": "https://github.com/humhub/humhub/pull/9041",
+      "source_ref": "aa8aef9e6eb93dd97b607027f5376c6a5dd399e1",
+      "versions": [
+        "1.19-development"
+      ],
+      "features": [
+        "space",
+        "content",
+        "permissions"
+      ],
+      "checks": [
+        "Nur für Module mit Space-Inhalten und eigenen Leserechten, Sichtbarkeitsdaten oder Save-Handlern. Andernfalls kurz begründen, warum der Prüfpunkt entfällt.",
+        "Den Zielcommit mit ChangeContentVisibilityJob::run() in PR #9041 vergleichen. Der Vorschlag verwendet pro Inhalt updateAttributes() statt save(false) und aktualisiert Aktivitäten und Suche ausdrücklich. Prüfen, welche Modulregeln von Content-Save-Ereignissen abhängen. Den offenen Vorschlag keinem Release zuschreiben.",
+        "In einer isolierten Testkopie einen öffentlichen Space mit synthetischen Inhalten privat stellen und den Job vollständig ausführen. Vorher und nachher die effektiven Rechte für berechtigte und ausgeschlossene Konten in Liste, Direktansicht und Suche vergleichen. Eigene Einschränkungen müssen auch ohne Save-Ereignis gelten. Bereits private Inhalte als Kontrolle einbeziehen.",
+        "Kern- und Modulcommit, Jobabschluss, erwartete und beobachtete Zugriffe festhalten. Bei Übernahme des Vorschlags zusätzlich unveränderte updated_at, updated_by und stream_sort_date prüfen. Nur bei belegter Abweichung Moduländerungen ableiten."
+      ]
+    },
+    {
       "id": "HH-SECURITY-BASELINE",
       "title": "Bestehende öffentliche Sicherheitsmeldungen je unterstützter Version bewerten",
       "classification": "framework",

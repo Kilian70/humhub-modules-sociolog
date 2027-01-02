@@ -38,6 +38,10 @@ Keine APIs oder Testergebnisse erfinden; Quellenlücken offen benennen.
 Bestehende HumHub-Klassen verwenden, wenn sie in der Zielversion geeignet sind.
 Berechtigungen am Server, Containerzugriff, CSRF, Validierung, Escaping und
 Migrationen kontrollieren. Details stehen in `docs/ai/REGELN.md`.
+Freiwillige Migrationsempfehlung in `docs/ai/PRUEFUNG.md` beachten: historische
+Klassennamen als feste Datenwerte vor automatischer Umwandlung schützen;
+ausführbare Referenzen getrennt prüfen und veröffentlichte Migrationen nicht
+rückwirkend allein für diese Verbesserung umschreiben.
 Admin-, normale Web- und Container-Controller sowie Daten-/Content-/Formmodelle
 nach ihrem Zweck unterscheiden. Effektive Berechtigungen und direkte geschützte
 Requests als Gast und Mitglied testen. Webhook-/CSRF-Ausnahmen begründen und
